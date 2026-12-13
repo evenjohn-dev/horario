@@ -1084,6 +1084,7 @@ async function lerPdf(f,batch){const st=$('#pst');st.textContent='A ler o PDF…
     const y=ty||vy,m=tm??vm,codes=[...new Set(rows.flatMap(r=>Object.values(r.dias).flat()))];
     let pd=null;try{const md=await doc.getMetadata(),r0=(md.info&&(md.info.ModDate||md.info.CreationDate))||'',q=r0.match(/(\d{4})(\d{2})(\d{2})/);if(q)pd=q[1]+'-'+q[2]+'-'+q[3]}catch(e){}
     if(!pd&&f.lastModified){const t=new Date(f.lastModified);pd=iso(t.getFullYear(),t.getMonth(),t.getDate())}
+    rows.forEach(r=>Object.keys(r.dias).forEach(d=>{r.dias[d]=r.dias[d].filter(c=>String(c).length<=7&&!/^[a-z]{4,}$/.test(c));if(!r.dias[d].length)delete r.dias[d]}));/* ignora texto perdido no PDF */
     rowsRead={y,m,rows,leg:readLegend(pages,codes)};S.pdfD=S.pdfD||{};if(pd)S.pdfD[mk(y,m)]=pd;
     S.equipa=rows.map(r=>r.esq).filter(Boolean).slice(0,200);S.team=S.team||{};S.team[mk(y,m)]=Object.fromEntries(rows.filter(r=>r.esq).map(r=>[r.esq,r.dias]));Object.keys(S.team).sort().slice(0,-4).forEach(x=>delete S.team[x]);save();
     const me=(S.nome||'').toLowerCase().trim();let idx=-1;
@@ -1253,7 +1254,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=117,NOVO='Fins de semana com linha preta';
+const APPV=118,NOVO='PDF: ignora texto perdido';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
