@@ -370,6 +370,12 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 #mov{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--bg) 92%,transparent);display:flex;align-items:center;justify-content:center;padding:20px}#mov[hidden]{display:none}.movc{background:var(--card);border:1px solid var(--ink);padding:22px;max-width:360px}.movc b{font-size:18px}.movc p{margin:12px 0}.movc .btn.pri{display:block;text-align:center;margin-top:14px}
 .onb .st b{background:var(--ink)!important;color:var(--bg)!important;border-radius:2px!important}
 .day.we{box-shadow:inset 0 3px 0 var(--ink)!important}
+.ov3{z-index:45}.tplw{display:flex;align-items:center;border-bottom:1px solid var(--line)}.tplw .tpl{border-bottom:0!important;flex:1}
+.tver{flex:0 0 auto;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:transparent;border-radius:3px;color:var(--ink);margin-left:6px}.tver svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.cvt{display:flex;align-items:center;gap:8px;margin-bottom:10px}.cvt>div{flex:1;text-align:center}.cvt .ib{width:36px;height:36px;background:transparent;border:0;font-size:20px;color:var(--ink)}.cvt .ib:disabled{opacity:.25}
+.cvg{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--line)}.cvh{text-align:center;font-size:10.5px;letter-spacing:.12em;color:var(--mut);padding:4px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.cve{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cvd{min-height:52px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px;display:flex;flex-direction:column;gap:2px;background:var(--card)}.cvd span{font-size:11px}.cvd.we{box-shadow:inset 0 3px 0 var(--ink)}.cvd.we span{font-weight:700}.cvd.hj span{background:var(--ink);color:var(--card);padding:0 3px;align-self:flex-start}
+.cvd .sw{font-style:normal;font:800 10px/1 system-ui;padding:4px 2px;text-align:center;border-radius:1px;letter-spacing:.04em}.cvd .sw.lv{background:transparent;color:var(--mut);font-weight:600}
 </style>
 </head>
 <body>
@@ -424,7 +430,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
     <p class="mut sm" style="text-align:center">Nada é enviado para a internet.</p>
   </section>
 </div>
-<div class="ov" id="ov"><div class="sheet" id="sh" role="dialog" aria-modal="true"></div></div><div class="ov ov2" id="ov2"><div class="sheet" id="sh2" role="dialog" aria-modal="true"></div></div>
+<div class="ov" id="ov"><div class="sheet" id="sh" role="dialog" aria-modal="true"></div></div><div class="ov ov2" id="ov2"><div class="sheet" id="sh2" role="dialog" aria-modal="true"></div></div><div class="ov ov3" id="ov3"><div class="sheet" id="sh3" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <div class="upd" id="upd" hidden></div><div id="mov" hidden></div>
 
@@ -860,7 +866,7 @@ addEventListener('popstate',()=>{if(HIG){HIG--;return}HB=Math.max(0,HB-1);
   if(isMin()){restore();hPush();return}
   if(ov.classList.contains('on')){closeRaw();render()}});
 
-ov.addEventListener('click',e=>{if(e.target===ov)close()});$('#ov2').addEventListener('click',e=>{if(e.target.id==='ov2')close2()});
+ov.addEventListener('click',e=>{if(e.target===ov)close()});$('#ov2').addEventListener('click',e=>{if(e.target.id==='ov2')close2()});$('#ov3').addEventListener('click',e=>{if(e.target.id==='ov3')e.target.classList.remove('on')});
 function ask(msg,ok,dan){return new Promise(r=>{open(`<h2>${msg}</h2><div class="row"><button class="btn ${dan?'dan':'pri'}" id="aok">${ok}</button><button class="btn" id="ano">Cancelar</button></div>`);$('#aok').onclick=()=>{close();r(true)};$('#ano').onclick=()=>{close();r(false)}})}
 
 function chips(g,sel,withFree){const codes=[...new Set([...allCodes(),...sel])];
@@ -915,14 +921,23 @@ function trocaSheet(k){k=k||iso(vy,vm,Math.min(now.getDate(),dim(vy,vm)));T={k,c
   $('#td1').onchange=()=>{T.k=$('#td1').value;T.modo='';drawA();drawC();drawD();drawS();drawW()};
   $('#tcol').oninput=()=>{T.col=$('#tcol').value.trim();drawW();if(T.folga)drawA();const keep=chipSel('dD');drawD();if(keep.length)setChips('dD',keep);drawS()};
   drawA();drawC();drawD();drawS();drawW()}
+
+/* horário de um colega (da escala do PDF, com as tuas trocas) */
+let TV={n:'',y:0,m:0};
+function tverDraw(){const{n,y,m}=TV,M=(S.team||{})[mk(y,m)],ks=Object.keys(S.team||{}).sort(),i=ks.indexOf(mk(y,m)),off=(new Date(y,m,1).getDay()+6)%7,tk=iso(now.getFullYear(),now.getMonth(),now.getDate());
+  let g=WDS.map(w=>`<div class="cvh">${w[0]}</div>`).join('')+'<div class="cve"></div>'.repeat(off);let nt=0;
+  for(let d=1;d<=dim(y,m);d++){const k=iso(y,m,d),h=M?(teamC(n,k)||[]):[],we=[0,6].includes(new Date(y,m,d).getDay())||!!fer(y,m,d),w=h.filter(isWork);nt+=w.length;
+    g+=`<div class="cvd${we?' we':''}${k===tk?' hj':''}"><span>${d}</span>${(w.length?w:h).map(c=>`<i class="sw${isWork(c)?'':' lv'}" style="${isWork(c)?`background:${color(c)};color:${ink(color(c))}`:''}">${esc(c)}</i>`).join('')}</div>`}
+  $('#sh3').innerHTML=`<div class="cvt"><button class="ib" data-a="tvnav" data-v="-1" ${i>0?'':'disabled'}>‹</button><div><h2 style="margin:0">${esc(n)}</h2><p class="mut sm" style="margin:2px 0 0">${MESES[m]} ${y}${M?` · ${nt} turnos`:' · sem escala'}</p></div><button class="ib" data-a="tvnav" data-v="1" ${i>=0&&i<ks.length-1?'':'disabled'}>›</button></div>${M?`<div class="cvg">${g}</div>`:'<p class="mut">Não há escala deste mês.</p>'}<div class="row"><button class="btn" data-a="tvclose">Fechar</button></div>`;
+  $('#ov3').classList.add('on')}
 /* quem pode trocar neste dia e o que o colega faz */
 function drawW(){const el=$('#tW');if(!el||!T.k)return;const tk=iso(now.getFullYear(),now.getMonth(),now.getDate());
-  if(T.col&&!T.showW){const h=teamC(T.col,T.k);el.innerHTML=(h?`<div class="trw" style="margin:6px 0 0"><span class="trd">${esc(T.col.split(' ')[0])} a ${pIso(T.k)[2]}</span>${swc(h.filter(isWork).length?h:h)}${pdfOf(T.k)?`<span class="mut sm">${pdfOf(T.k).trim()}</span>`:''}</div>`:'');return}
+  if(T.col&&!T.showW){const h=teamC(T.col,T.k);el.innerHTML=(h?`<div class="trw" style="margin:6px 0 0"><button type="button" class="tver" data-a="tver" data-n="${esc(T.col)}" aria-label="Ver horário" style="order:9;margin-left:auto"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button><span class="trd">${esc(T.col.split(' ')[0])} a ${pIso(T.k)[2]}</span>${swc(h.filter(isWork).length?h:h)}${pdfOf(T.k)?`<span class="mut sm">${pdfOf(T.k).trim()}</span>`:''}</div>`:'');return}
   if(!S.team)return el.innerHTML='';const M=S.team[T.k.slice(0,7)];if(!M)return el.innerHTML='';
   if(!T.col)el.innerHTML=`<button type="button" class="tg sm2" style="margin-top:8px" data-a="tshow">Com quem posso trocar?</button>`;if(!T.showW)return;T.showW=0;
   const GV=chipSel('dA');const L=Object.keys(M).filter(n=>n.toLowerCase()!==(S.nome||'').toLowerCase()).map(n=>{const h=teamC(n,T.k)||[];if(h.some(c=>AUS.test(c)||AUSD.test(info(c).d||'')))return null;const livre=T.folga?h.filter(swp).length>0:livreOf(h),junta=!T.folga&&!livre&&compMT(h.filter(swp),GV.length?GV:meC(T.k).filter(swp));if(!livre&&!junta)return null;const pn=(teamC(n,addDay(T.k,-1))||[]).some(c=>info(c).t==='N'),gv2=GV.length?GV:meC(T.k).filter(swp);
     let c=0;const[y0,m0,d0]=pIso(T.k);for(let i=-20;i<=40;i++){const k=iso(y0,m0,d0+i);if(k<tk||k===T.k)continue;const x=teamC(n,k);if(!x)continue;if(T.folga?(meC(k).filter(swp).length&&livreOf(x)):(x.filter(swp).length&&!meC(k).filter(isWork).length))c++}return[n,c,h,junta,pn]}).filter(Boolean).sort((a,b)=>(a[3]?1:0)-(b[3]?1:0)||b[1]-a[1]);
-  const o2=$('#ov2');$('#sh2').innerHTML=`<h2>Quem pode a ${dW(T.k)}</h2><p class="mut sm" style="margin:0 0 8px">${T.folga?'Podes fazer o turno deles':'Podem ficar com o teu turno'} · dias para te devolver</p>${L.length?L.map(([n,c,h,j,pn],i)=>`${j&&!(L[i-1]&&L[i-1][3])?'<p class="mut sm" style="margin:14px 0 2px;font-weight:700">A trabalhar · podem juntar ao turno deles</p>':''}<button type="button" class="li tpl" data-a="tpick" data-n="${esc(n)}"><span class="grow">${esc(n)}${pn?' <span class="pn">N</span>':''}</span>${swc(h.length?h:[])}<span class="mut sm" style="min-width:46px;text-align:right">${c} dia${c===1?'':'s'}</span></button>`).join(''):'<p class="mut">Ninguém.</p>'}<div class="row"><button class="btn" data-a="tclose2">Fechar</button></div>`;if(BL)BL=0;else hPush();o2.classList.add('on')}
+  const o2=$('#ov2');$('#sh2').innerHTML=`<h2>Quem pode a ${dW(T.k)}</h2><p class="mut sm" style="margin:0 0 8px">${T.folga?'Podes fazer o turno deles':'Podem ficar com o teu turno'} · dias para te devolver</p>${L.length?L.map(([n,c,h,j,pn],i)=>`${j&&!(L[i-1]&&L[i-1][3])?'<p class="mut sm" style="margin:14px 0 2px;font-weight:700">A trabalhar · podem juntar ao turno deles</p>':''}<div class="tplw"><button type="button" class="li tpl" data-a="tpick" data-n="${esc(n)}"><span class="grow">${esc(n)}${pn?' <span class="pn">N</span>':''}</span>${swc(h.length?h:[])}<span class="mut sm" style="min-width:46px;text-align:right">${c} dia${c===1?'':'s'}</span></button><button type="button" class="tver" data-a="tver" data-n="${esc(n)}" aria-label="Ver horário de ${esc(n)}"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>`).join(''):'<p class="mut">Ninguém.</p>'}<div class="row"><button class="btn" data-a="tclose2">Fechar</button></div>`;if(BL)BL=0;else hPush();o2.classList.add('on')}
 function drawA(){if(!T.k)return;const mine=meC(T.k).filter(isWork);T.folga=!mine.length;
   if(!T.folga){$('#tA').innerHTML=`<label>Que turno dás</label>${pickChips('dA',sortC([...new Set([...mine,...allCodes().filter(swp)])]),mine)}`;return}
   const h=teamC(T.col,T.k);$('#tA').innerHTML=`<p class="mut sm" style="margin:8px 0 0">Estás livre neste dia.</p><label>Que turno do colega fazes</label>${pickChips('dA',allCodes().filter(swp),h?h.filter(swp):[])}${onScale(h)}`}
@@ -1172,6 +1187,9 @@ document.addEventListener('click',async e=>{
   if(a==='agsel'){S.agSel=ds.id;save();return renderAg()}
   if(a==='agnew')return open(`<h2>Novo calendário</h2><p class="mut sm" style="margin-top:0">Propõe dias livres conforme os teus turnos.</p>${`<div class="row" style="margin-top:4px"><button class="btn" data-a="calnew" data-t="acu">Acumulação</button><button class="btn" data-a="calnew" data-t="gin">Ginásio</button><button class="btn" data-a="calnew" data-t="">Outro</button></div>`}`);
   if(a==='tshow'){T.showW=1;return drawW()}
+  if(a==='tver'){const[y,m]=pIso(T.k||iso(vy,vm,1));TV={n:ds.n,y,m};return tverDraw()}
+  if(a==='tvnav'){const ks=Object.keys(S.team||{}).sort(),i=ks.indexOf(mk(TV.y,TV.m))+(+ds.v);if(ks[i]){const[y,m]=ks[i].split('-').map(Number);TV.y=y;TV.m=m-1;tverDraw()}return}
+  if(a==='tvclose'){$('#ov3').classList.remove('on');return}
   if(a==='tclose2')return close2();
   if(a==='tpick'){$('#ov2').classList.remove('on');BL=1;$('#tcol').value=ds.n;$('#tcol').dispatchEvent(new Event('input'));return}
   if(a==='trocaok')return trocaOk();
@@ -1254,7 +1272,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=119,NOVO='Fins de semana alinhados';
+const APPV=120,NOVO='Trocas: ver o horário do colega';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
