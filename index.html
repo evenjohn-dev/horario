@@ -348,7 +348,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .day .wm{display:block!important;right:7px!important;bottom:7px!important;font:500 8.5px/1 system-ui!important;letter-spacing:.18em;color:var(--ink)!important;filter:none!important;opacity:.38!important;z-index:2}
 .br{border-radius:1px!important;font-weight:700!important;letter-spacing:.06em;color:#fff!important;font-size:9.5px!important}
 .tx{color:var(--ink)!important;font-weight:700!important;font-size:14px!important;left:6px!important;bottom:5px!important}
-.cwrap .cbar{color:transparent!important}
+.cwrap .cbar,.cwrap.p .cbar{color:transparent!important}.cwrap .cbar.x,.cwrap.p .cbar.x{color:#c0392b!important}@media (prefers-color-scheme:dark){.cwrap .cbar.x,.cwrap.p .cbar.x{color:#ff8a80!important}}
 .cwrap .cbar,.cwrap.p .cbar{background:repeating-linear-gradient(135deg,rgba(30,30,28,.10) 0 1px,transparent 1px 6px)!important}
 .tabs{background:var(--bg)!important;box-shadow:0 -1px 0 var(--ink)!important}.tabs button.on{color:var(--ink)}.tabs button.on svg{background:none!important}.tabs button span{letter-spacing:.06em;text-transform:uppercase;font-size:10px;font-weight:600}
 #sum{font-size:12px;letter-spacing:.04em;color:var(--mut)}
@@ -1299,7 +1299,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=127,NOVO='DS e DC visíveis';
+const APPV=128,NOVO='DS e DC visíveis';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
