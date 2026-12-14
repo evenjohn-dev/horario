@@ -383,6 +383,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .eqf{border-top:1px solid var(--line);padding:10px 0}.eqf summary{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;cursor:pointer;margin-bottom:6px}
 .m2 h2{font-size:clamp(17px,5vw,22px)!important}.m2 .ib{width:30px!important}.m2 .eqb{width:36px!important}
 .m2 h2{font-size:clamp(16px,4.5vw,22px)!important;letter-spacing:.04em!important}.m2 .mtw{overflow:hidden}.m2{gap:2px!important}.m2 .hpdf{padding:0 10px!important}
+.eqrow{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px 4px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);font:600 14.5px system-ui,sans-serif;text-align:left}.eqrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}.eqrow span{margin-left:auto;color:var(--mut);font-size:18px}
 </style>
 </head>
 <body>
@@ -391,7 +392,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
   <nav class="tabs" aria-label="Secções"><button data-tab="cal" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendário</span></button><button data-tab="tro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg><span>Trocas</span></button><button data-tab="ag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/><circle cx="16" cy="16" r="0.5"/></svg><span>Agenda</span></button><button data-tab="def"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Definições</span></button></nav>
 
   <section id="v-cal">
-    <div class="mnav m2"><div class="mtw"><h2 id="mt"></h2><button class="mpill" id="mpill" data-a="rendv" hidden></button></div><button class="ib" data-nav="-1" aria-label="Mês anterior">‹</button><button class="ib" data-nav="1" aria-label="Mês seguinte">›</button><button class="ib eqb" data-a="equipa" aria-label="Equipa"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 13.7c.5-.1 1-.2 1.5-.2 2.5 0 4 1.7 4 4.5"/></svg></button><label class="btn s hpdf" for="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3 3 3-3"/></svg>PDF</label></div>
+    <div class="mnav m2"><div class="mtw"><h2 id="mt"></h2><button class="mpill" id="mpill" data-a="rendv" hidden></button></div><button class="ib" data-nav="-1" aria-label="Mês anterior">‹</button><button class="ib" data-nav="1" aria-label="Mês seguinte">›</button><label class="btn s hpdf" for="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3 3 3-3"/></svg>PDF</label></div>
     <div id="empty"></div>
     <div class="grid" id="grid"></div>
     <div class="sum" id="sum"></div><div id="avs"></div>
@@ -776,7 +777,7 @@ function rendOk(){S.rend={...(S.rend||{}),base:num('rb'),hs:num('rhs')||35,ref:n
 const IC={tr:'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',ed:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',st:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',ex:'<path d="M12 5v14M5 12h14"/>',gv:'<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 13a1.5 1.5 0 0 1 2.5-1.6L7 12"/>'};
 function acts(d,k){const X=(S.hx2||{})[k]||{},on=(X.ex||[]).length>0,gv=(S.greve||{})[k],wk=get(vy,vm,d).some(x=>WK.has(info(x).t)),t=(a,ic,l,extra,cls)=>`<button class="act${cls?' '+cls:''}" data-a="${a}" ${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg><span>${l}</span></button>`;
   const exb=!hxW(d).length&&!on?t('hx','ex','Extra',`data-d="${d}" data-k="ex"`):t('hxt','ex',on?'Extra ✓':'Extra',`data-d="${d}"`,on?'on':'');
-  return`<div class="acts">${t('troca','tr','Trocar',`data-d="${k}"`)}${t('edit','ed','Mudar',`data-d="${d}"`)}${t('comp','st','Nota',`data-d="${k}"`)}${exb}${wk||gv?t('greve','gv',gv?'Greve ✓':'Greve',`data-d="${k}"`,gv?'on gvn':''):''}</div>`}
+  return`${(S.team||{})[mk(vy,vm)]?`<button class="eqrow" data-a="equipa" data-d="${d}"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 13.7c.5-.1 1-.2 1.5-.2 2.5 0 4 1.7 4 4.5"/></svg>Quem trabalha neste dia<span>›</span></button>`:''}<div class="acts">${t('troca','tr','Trocar',`data-d="${k}"`)}${t('edit','ed','Mudar',`data-d="${d}"`)}${t('comp','st','Nota',`data-d="${k}"`)}${exb}${wk||gv?t('greve','gv',gv?'Greve ✓':'Greve',`data-d="${k}"`,gv?'on gvn':''):''}</div>`}
 function hxW(d){return get(vy,vm,d).filter(x=>{const i=info(x);return i.h&&(WK.has(i.t)||i.t==='O')})}
 function hxBtn(d){const X=(S.hx2||{})[iso(vy,vm,d)]||{},on=(X.ex||[]).length>0,dso=dsOn(vy,vm,d),em=exMode(vy,vm,d),dsx=false&&on?`<div class="dsc"><span class="mut sm">${dso?'No DS · +'+String(S.dsB.h).replace('.',',')+'h folga':'Horas extra'}</span><div class="seg"><button class="${em==='h'?'on':''}" data-a="dsm" data-d="${d}" data-v="h">Em horas</button><button class="${em!=='h'?'on':''}" data-a="dsm" data-d="${d}" data-v="p">Pago</button></div></div>`:'';if(dsx)return hxBtn0(d,X,on)+'</div>'+dsx+'<div class="row">';return hxBtn0(d,X,on)}
 function hxBtn0(d,X,on){const k=iso(vy,vm,d),gv=(S.greve||{})[k],wk=get(vy,vm,d).some(x=>WK.has(info(x).t));
@@ -1208,7 +1209,7 @@ document.addEventListener('click',async e=>{
   if(a==='tshow'){T.showW=1;return drawW()}
   if(a==='tver'){const[y,m]=pIso(ds.k||T.k||iso(vy,vm,1));TV={n:ds.n,y,m};return tverDraw()}
   if(a==='tvnav'){const ks=Object.keys(S.team||{}).sort(),i=ks.indexOf(mk(TV.y,TV.m))+(+ds.v);if(ks[i]){const[y,m]=ks[i].split('-').map(Number);TV.y=y;TV.m=m-1;tverDraw()}return}
-  if(a==='equipa'){const t=new Date();EQd=(t.getFullYear()===vy&&t.getMonth()===vm)?t.getDate():1;return equipaDraw()}
+  if(a==='equipa'){EQd=+ds.d||1;$('#sh').innerHTML='<div class="eqf"></div>';return equipaDraw()}
   if(a==='eqnav'){EQd=Math.min(dim(vy,vm),Math.max(1,EQd+(+ds.v)));return equipaDraw()}
   if(a==='tvclose'){$('#ov3').classList.remove('on');return}
   if(a==='tclose2')return close2();
@@ -1293,7 +1294,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=122,NOVO='Equipa: botão no cabeçalho';
+const APPV=123,NOVO='Dia: ver quem trabalha';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
