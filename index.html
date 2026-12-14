@@ -382,6 +382,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .eqn .sw{font-style:normal;font:800 10px/1 system-ui;padding:3px 4px;border-radius:1px}.eqn .lv{background:var(--line);color:var(--mut)}
 .eqf{border-top:1px solid var(--line);padding:10px 0}.eqf summary{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;cursor:pointer;margin-bottom:6px}
 .m2 h2{font-size:clamp(17px,5vw,22px)!important}.m2 .ib{width:30px!important}.m2 .eqb{width:36px!important}
+.m2 h2{font-size:clamp(16px,4.5vw,22px)!important;letter-spacing:.04em!important}.m2 .mtw{overflow:hidden}.m2{gap:2px!important}.m2 .hpdf{padding:0 10px!important}
 </style>
 </head>
 <body>
@@ -1225,7 +1226,7 @@ document.addEventListener('click',async e=>{
   if(a==='code')return codesSheet([ds.c],'Turno '+ds.c);
   if(a==='newcode'){open(`<h2>Novo turno</h2><label for="nc">Código</label><input type="text" id="nc" maxlength="6" placeholder="Ex.: M, T, N, M7"><div class="row"><button class="btn pri" data-a="newcodeok">Continuar</button><button class="btn" data-a="close">Cancelar</button></div>`);setTimeout(()=>$('#nc').focus(),50);return}
   if(a==='newcodeok'){const c=cleanA($('#nc').value)[0];if(!c)return toast('Escreve um código');addCode(c);save();renderDef();return codesSheet([c],'Turno '+c)}
-  if(a==='codesok'){readRows();save();close();render();toast('Turnos guardados');if(rowsRead){const RC=(S.cores||{})[mk(rowsRead.y,rowsRead.m)]||{},nc=[...new Set(Object.values(RC))].filter(c=>!(S.corMap||{})[c]);if(nc.length)coresSheet(nc,rowsRead.y,rowsRead.m)}return}
+  if(a==='codesok'){readRows();save();close();render();if(rowsRead){const RC=(S.cores||{})[mk(rowsRead.y,rowsRead.m)]||{},nc=[...new Set(Object.values(RC))].filter(c=>!(S.corMap||{})[c]);if(nc.length)coresSheet(nc,rowsRead.y,rowsRead.m)}return}
   if(a==='bcodes')return codesSheet(sortC(window._bnov||[]),'Confirma os códigos','Tipo e horas de cada código. Só precisas de fazer isto uma vez.');
   if(a==='pdfok')return pdfNext();if(a==='pdfrow'){T2=null;return pickRow()}
 if(a==='coresok'){sh.querySelectorAll('[data-cor]').forEach(r=>{S.corMap[r.dataset.cor]={n:r.querySelector('[data-f=n]').value.trim()}});save();close();render();return}
@@ -1292,7 +1293,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=121,NOVO='Equipa: quem trabalha em cada dia';
+const APPV=122,NOVO='Equipa: botão no cabeçalho';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
