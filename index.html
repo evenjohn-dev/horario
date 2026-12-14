@@ -376,6 +376,12 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .cvg{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--line)}.cvh{text-align:center;font-size:10.5px;letter-spacing:.12em;color:var(--mut);padding:4px 0;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.cve{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cvd{min-height:52px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px;display:flex;flex-direction:column;gap:2px;background:var(--card)}.cvd span{font-size:11px}.cvd.we{box-shadow:inset 0 3px 0 var(--ink)}.cvd.we span{font-weight:700}.cvd.hj span{background:var(--ink);color:var(--card);padding:0 3px;align-self:flex-start}
 .cvd .sw{font-style:normal;font:800 10px/1 system-ui;padding:4px 2px;text-align:center;border-radius:1px;letter-spacing:.04em}.cvd .sw.lv{background:transparent;color:var(--mut);font-weight:600}
+.eqb{width:40px!important;height:40px!important;display:inline-flex;align-items:center;justify-content:center}.eqb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.eqg{border-top:1px solid var(--line);padding:10px 0}.eqh{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;margin-bottom:6px}.eqh i{width:10px;height:10px;display:inline-block}
+.eql{display:flex;flex-wrap:wrap;gap:6px}.eqn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px system-ui,sans-serif;padding:4px 6px 4px 10px;border-radius:2px}.eqn.me{border-color:var(--ink);font-weight:800}
+.eqn .sw{font-style:normal;font:800 10px/1 system-ui;padding:3px 4px;border-radius:1px}.eqn .lv{background:var(--line);color:var(--mut)}
+.eqf{border-top:1px solid var(--line);padding:10px 0}.eqf summary{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;cursor:pointer;margin-bottom:6px}
+.m2 h2{font-size:clamp(17px,5vw,22px)!important}.m2 .ib{width:30px!important}.m2 .eqb{width:36px!important}
 </style>
 </head>
 <body>
@@ -384,7 +390,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
   <nav class="tabs" aria-label="Secções"><button data-tab="cal" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendário</span></button><button data-tab="tro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg><span>Trocas</span></button><button data-tab="ag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h5"/><circle cx="16" cy="16" r="0.5"/></svg><span>Agenda</span></button><button data-tab="def"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Definições</span></button></nav>
 
   <section id="v-cal">
-    <div class="mnav m2"><div class="mtw"><h2 id="mt"></h2><button class="mpill" id="mpill" data-a="rendv" hidden></button></div><button class="ib" data-nav="-1" aria-label="Mês anterior">‹</button><button class="ib" data-nav="1" aria-label="Mês seguinte">›</button><label class="btn s hpdf" for="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3 3 3-3"/></svg>PDF</label></div>
+    <div class="mnav m2"><div class="mtw"><h2 id="mt"></h2><button class="mpill" id="mpill" data-a="rendv" hidden></button></div><button class="ib" data-nav="-1" aria-label="Mês anterior">‹</button><button class="ib" data-nav="1" aria-label="Mês seguinte">›</button><button class="ib eqb" data-a="equipa" aria-label="Equipa"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 13.7c.5-.1 1-.2 1.5-.2 2.5 0 4 1.7 4 4.5"/></svg></button><label class="btn s hpdf" for="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9 14l3 3 3-3"/></svg>PDF</label></div>
     <div id="empty"></div>
     <div class="grid" id="grid"></div>
     <div class="sum" id="sum"></div><div id="avs"></div>
@@ -922,13 +928,25 @@ function trocaSheet(k){k=k||iso(vy,vm,Math.min(now.getDate(),dim(vy,vm)));T={k,c
   $('#tcol').oninput=()=>{T.col=$('#tcol').value.trim();drawW();if(T.folga)drawA();const keep=chipSel('dD');drawD();if(keep.length)setChips('dD',keep);drawS()};
   drawA();drawC();drawD();drawS();drawW()}
 
+
+/* equipa por dia */
+let EQd=1;
+function equipaDraw(){const M=(S.team||{})[mk(vy,vm)];if(!M)return open(`<h2>Equipa</h2><p class="mut">Importa o PDF deste mês para veres a equipa.</p><div class="row"><button class="btn" data-a="close">Fechar</button></div>`);
+  const k=iso(vy,vm,EQd),G={M:[],T:[],S:[],N:[],O:[]},F=[],me=(S.nome||'').toLowerCase();
+  Object.keys(M).forEach(n=>{const h=teamC(n,k)||[],w=h.filter(swp);if(!w.length){F.push([n,h]);return}const ty=info(w[0]).t;(G[ty]||G.O).push([n,w])});
+  const nm=n=>{const p=n.split(' ');return p.length>1?p[0]+' '+p[p.length-1][0]+'.':n};
+  const li=L=>L.map(([n,c])=>`<button class="eqn${n.toLowerCase()===me?' me':''}" data-a="tver" data-n="${esc(n)}" data-k="${k}">${esc(n.toLowerCase()===me?'Tu':nm(n))}${swc(c)}</button>`).join('');
+  const LB={M:'Manhã',T:'Tarde',S:'Serão',N:'Noite',O:'Outros'};
+  const body=['M','T','S','N','O'].filter(t=>G[t].length).map(t=>`<div class="eqg"><div class="eqh"><i style="background:${HARM[t]||'#999'}"></i>${LB[t]} <span class="mut">${G[t].length}</span></div><div class="eql">${li(G[t])}</div></div>`).join('');
+  const html=`<div class="cvt"><button class="ib" data-a="eqnav" data-v="-1" ${EQd>1?'':'disabled'}>‹</button><div><h2 style="margin:0">${cap(dW(k))}</h2><p class="mut sm" style="margin:2px 0 0">Equipa</p></div><button class="ib" data-a="eqnav" data-v="1" ${EQd<dim(vy,vm)?'':'disabled'}>›</button></div>${body}<details class="eqf"><summary>Folga e ausências <span class="mut">${F.length}</span></summary><div class="eql">${li(F)}</div></details><div class="row"><button class="btn" data-a="close">Fechar</button></div>`;
+  if(ov.classList.contains('on')&&$('#sh .eqf'))$('#sh').innerHTML=html;else open(html)}
 /* horário de um colega (da escala do PDF, com as tuas trocas) */
 let TV={n:'',y:0,m:0};
 function tverDraw(){const{n,y,m}=TV,M=(S.team||{})[mk(y,m)],ks=Object.keys(S.team||{}).sort(),i=ks.indexOf(mk(y,m)),off=(new Date(y,m,1).getDay()+6)%7,tk=iso(now.getFullYear(),now.getMonth(),now.getDate());
   let g=WDS.map(w=>`<div class="cvh">${w[0]}</div>`).join('')+'<div class="cve"></div>'.repeat(off);let nt=0;
   for(let d=1;d<=dim(y,m);d++){const k=iso(y,m,d),h=M?(teamC(n,k)||[]):[],we=[0,6].includes(new Date(y,m,d).getDay())||!!fer(y,m,d),w=h.filter(isWork);nt+=w.length;
     g+=`<div class="cvd${we?' we':''}${k===tk?' hj':''}"><span>${d}</span>${(w.length?w:h).map(c=>`<i class="sw${isWork(c)?'':' lv'}" style="${isWork(c)?`background:${color(c)};color:${ink(color(c))}`:''}">${esc(c)}</i>`).join('')}</div>`}
-  $('#sh3').innerHTML=`<div class="cvt"><button class="ib" data-a="tvnav" data-v="-1" ${i>0?'':'disabled'}>‹</button><div><h2 style="margin:0">${esc(n)}</h2><p class="mut sm" style="margin:2px 0 0">${MESES[m]} ${y}${M?` · ${nt} turnos`:' · sem escala'}</p></div><button class="ib" data-a="tvnav" data-v="1" ${i>=0&&i<ks.length-1?'':'disabled'}>›</button></div>${M?`<div class="cvg">${g}</div>`:'<p class="mut">Não há escala deste mês.</p>'}<div class="row"><button class="btn" data-a="tvclose">Fechar</button></div>`;
+  $('#sh3').innerHTML=`<div class="cvt"><div><h2 style="margin:0">${esc(n)}</h2><p class="mut sm" style="margin:2px 0 0">${MESES[m]} ${y}${M?` · ${nt} turnos`:' · sem escala'}</p></div></div>${M?`<div class="cvg">${g}</div>`:'<p class="mut">Não há escala deste mês.</p>'}<div class="row"><button class="btn" data-a="tvclose">Fechar</button></div>`;
   $('#ov3').classList.add('on')}
 /* quem pode trocar neste dia e o que o colega faz */
 function drawW(){const el=$('#tW');if(!el||!T.k)return;const tk=iso(now.getFullYear(),now.getMonth(),now.getDate());
@@ -1187,8 +1205,10 @@ document.addEventListener('click',async e=>{
   if(a==='agsel'){S.agSel=ds.id;save();return renderAg()}
   if(a==='agnew')return open(`<h2>Novo calendário</h2><p class="mut sm" style="margin-top:0">Propõe dias livres conforme os teus turnos.</p>${`<div class="row" style="margin-top:4px"><button class="btn" data-a="calnew" data-t="acu">Acumulação</button><button class="btn" data-a="calnew" data-t="gin">Ginásio</button><button class="btn" data-a="calnew" data-t="">Outro</button></div>`}`);
   if(a==='tshow'){T.showW=1;return drawW()}
-  if(a==='tver'){const[y,m]=pIso(T.k||iso(vy,vm,1));TV={n:ds.n,y,m};return tverDraw()}
+  if(a==='tver'){const[y,m]=pIso(ds.k||T.k||iso(vy,vm,1));TV={n:ds.n,y,m};return tverDraw()}
   if(a==='tvnav'){const ks=Object.keys(S.team||{}).sort(),i=ks.indexOf(mk(TV.y,TV.m))+(+ds.v);if(ks[i]){const[y,m]=ks[i].split('-').map(Number);TV.y=y;TV.m=m-1;tverDraw()}return}
+  if(a==='equipa'){const t=new Date();EQd=(t.getFullYear()===vy&&t.getMonth()===vm)?t.getDate():1;return equipaDraw()}
+  if(a==='eqnav'){EQd=Math.min(dim(vy,vm),Math.max(1,EQd+(+ds.v)));return equipaDraw()}
   if(a==='tvclose'){$('#ov3').classList.remove('on');return}
   if(a==='tclose2')return close2();
   if(a==='tpick'){$('#ov2').classList.remove('on');BL=1;$('#tcol').value=ds.n;$('#tcol').dispatchEvent(new Event('input'));return}
@@ -1272,7 +1292,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=120,NOVO='Trocas: ver o horário do colega';
+const APPV=121,NOVO='Equipa: quem trabalha em cada dia';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
