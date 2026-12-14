@@ -384,6 +384,9 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .m2 h2{font-size:clamp(17px,5vw,22px)!important}.m2 .ib{width:30px!important}.m2 .eqb{width:36px!important}
 .m2 h2{font-size:clamp(16px,4.5vw,22px)!important;letter-spacing:.04em!important}.m2 .mtw{overflow:hidden}.m2{gap:2px!important}.m2 .hpdf{padding:0 10px!important}
 .eqrow{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;padding:12px 4px;background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);font:600 14.5px system-ui,sans-serif;text-align:left}.eqrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}.eqrow span{margin-left:auto;color:var(--mut);font-size:18px}
+.trnote{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 0 2px;font:italic 14px system-ui,sans-serif;color:var(--ink)}
+#sh{position:relative}.eqrow{position:absolute;top:22px;right:20px;width:42px;height:42px;padding:0!important;margin:0!important;justify-content:center;border:1px solid var(--line)!important;border-radius:3px}
+.trnote{border-top:0!important;padding:2px 0 4px 18px!important}.trnote.tn0{font-size:12px;color:var(--mut);font-style:normal}
 </style>
 </head>
 <body>
@@ -777,7 +780,7 @@ function rendOk(){S.rend={...(S.rend||{}),base:num('rb'),hs:num('rhs')||35,ref:n
 const IC={tr:'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',ed:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',st:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',ex:'<path d="M12 5v14M5 12h14"/>',gv:'<path d="M7 11V6a1.5 1.5 0 0 1 3 0v4M10 10V4.5a1.5 1.5 0 0 1 3 0V10M13 10V5.5a1.5 1.5 0 0 1 3 0V11M16 11V8.5a1.5 1.5 0 0 1 3 0V14a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4.3 13a1.5 1.5 0 0 1 2.5-1.6L7 12"/>'};
 function acts(d,k){const X=(S.hx2||{})[k]||{},on=(X.ex||[]).length>0,gv=(S.greve||{})[k],wk=get(vy,vm,d).some(x=>WK.has(info(x).t)),t=(a,ic,l,extra,cls)=>`<button class="act${cls?' '+cls:''}" data-a="${a}" ${extra}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg><span>${l}</span></button>`;
   const exb=!hxW(d).length&&!on?t('hx','ex','Extra',`data-d="${d}" data-k="ex"`):t('hxt','ex',on?'Extra ✓':'Extra',`data-d="${d}"`,on?'on':'');
-  return`${(S.team||{})[mk(vy,vm)]?`<button class="eqrow" data-a="equipa" data-d="${d}"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 13.7c.5-.1 1-.2 1.5-.2 2.5 0 4 1.7 4 4.5"/></svg>Quem trabalha neste dia<span>›</span></button>`:''}<div class="acts">${t('troca','tr','Trocar',`data-d="${k}"`)}${t('edit','ed','Mudar',`data-d="${d}"`)}${t('comp','st','Nota',`data-d="${k}"`)}${exb}${wk||gv?t('greve','gv',gv?'Greve ✓':'Greve',`data-d="${k}"`,gv?'on gvn':''):''}</div>`}
+  return`${(S.team||{})[mk(vy,vm)]?`<button class="eqrow" aria-label="Quem trabalha neste dia" data-a="equipa" data-d="${d}"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 13.7c.5-.1 1-.2 1.5-.2 2.5 0 4 1.7 4 4.5"/></svg></button>`:''}<div class="acts">${t('troca','tr','Trocar',`data-d="${k}"`)}${t('edit','ed','Mudar',`data-d="${d}"`)}${t('comp','st','Nota',`data-d="${k}"`)}${exb}${wk||gv?t('greve','gv',gv?'Greve ✓':'Greve',`data-d="${k}"`,gv?'on gvn':''):''}</div>`}
 function hxW(d){return get(vy,vm,d).filter(x=>{const i=info(x);return i.h&&(WK.has(i.t)||i.t==='O')})}
 function hxBtn(d){const X=(S.hx2||{})[iso(vy,vm,d)]||{},on=(X.ex||[]).length>0,dso=dsOn(vy,vm,d),em=exMode(vy,vm,d),dsx=false&&on?`<div class="dsc"><span class="mut sm">${dso?'No DS · +'+String(S.dsB.h).replace('.',',')+'h folga':'Horas extra'}</span><div class="seg"><button class="${em==='h'?'on':''}" data-a="dsm" data-d="${d}" data-v="h">Em horas</button><button class="${em!=='h'?'on':''}" data-a="dsm" data-d="${d}" data-v="p">Pago</button></div></div>`:'';if(dsx)return hxBtn0(d,X,on)+'</div>'+dsx+'<div class="row">';return hxBtn0(d,X,on)}
 function hxBtn0(d,X,on){const k=iso(vy,vm,d),gv=(S.greve||{})[k],wk=get(vy,vm,d).some(x=>WK.has(info(x).t));
@@ -924,7 +927,7 @@ function trocaSheet(k){k=k||iso(vy,vm,Math.min(now.getDate(),dim(vy,vm)));T={k,c
   <label for="td1">Dia</label><input type="date" id="td1" value="${k}">
   <div id="tA"></div>
   <label for="tcol">Com quem</label><input type="text" id="tcol" list="tnames" autocomplete="off" placeholder="Nome do colega"><datalist id="tnames">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div id="tW"></div>
-  <div id="tC"></div><div id="tD"></div><div id="tS"></div>
+  <div id="tC"></div><div id="tD"></div><div id="tS"></div><label for="tnota">Nota <span class="mut sm">(opcional)</span></label><input type="text" id="tnota" maxlength="120" placeholder="Ex.: combinado por WhatsApp">
   <div class="row"><button class="btn pri" data-a="trocaok">Guardar troca</button><button class="btn" data-a="close">Cancelar</button></div>`);
   $('#td1').onchange=()=>{T.k=$('#td1').value;T.modo='';drawA();drawC();drawD();drawS();drawW()};
   $('#tcol').oninput=()=>{T.col=$('#tcol').value.trim();drawW();if(T.folga)drawA();const keep=chipSel('dD');drawD();if(keep.length)setChips('dD',keep);drawS()};
@@ -999,16 +1002,16 @@ function drawS(){const el=$('#tS');if(!el)return;const{L,err,A,D,auto}=tPlan(),n
   el.innerHTML=`<div class="tsum"><p style="margin:0 0 6px">${f}.</p>${L.map(t=>trRow(t.de,t.para,dW(t.dia))).join('')}${auto.length?`<p class="mut sm" style="margin:6px 0 0">Junto automaticamente: ${auto.map(([c,k,sg])=>`<b>${sg}${esc(c)}</b> ${dW(k)}`).join(' · ')}</p>`:''}</div>`}
 function trocaOk(){const col=$('#tcol').value.trim(),{L,err}=tPlan();if(err)return toast(err);if(!col)return toast('Escreve com quem trocas');
   const g=uid(),at=Date.now(),ac=T.modo==='deve'?'devem':T.modo==='devo'?'devo':'troca';
-  const E=L.map(t=>({id:uid(),g,dia:t.dia,colega:col,de:t.de,para:t.para,acordo:ac,at}));S.trocas.push(...E);save();close();render();
+  const nota=(($('#tnota')||{}).value||'').trim(),E=L.map(t=>({id:uid(),g,dia:t.dia,colega:col,de:t.de,para:t.para,acordo:ac,at,...(nota?{nota}:{})}));S.trocas.push(...E);save();close();render();
   const bad=E.filter(t=>{const[y2,m2,d2]=pIso(t.dia);const A=avisos(y2,m2).R;return A[d2]||A[d2+1]}).map(t=>dShort(t.dia));toast(bad.length?'Troca guardada · ⚠ falha a regra de descanso ('+bad.join(', ')+')':'Troca guardada')}
 const swc=L=>L.length?L.map(x=>`<i class="sw" style="background:${color(x)};color:${ink(color(x))}">${esc(x)}</i>`).join(''):'<i class="sw lv">livre</i>';
 /* dia com trocas: esquema antes → depois + uma linha por troca */
 function trDay(k,c,d){const T=S.trocas.filter(x=>x.dia===k).sort((p,q)=>(p.at||0)-(q.at||0)),af=autoF(vy,vm,d),now=c.length?c:af?[af]:[],sg=(L,s)=>L.length?`<span class="sg ${s==='+'?'sp':'sm2'}">${s}</span>${swc(L)}`:'';
   const head=`<div class="trw trh">${swc(T[0].de)}<span class="ar">→</span>${swc(now)}</div>`;
-  const lines=T.map(x=>{const add=x.para.filter(q=>!x.de.includes(q)&&isWork(q)),rem=x.de.filter(q=>!x.para.includes(q)&&isWork(q)),P=S.trocas.filter(o=>(o.g||o.id)===(x.g||x.id)&&o.dia!==k);
+  const lines=T.map(x=>{const g0=x.g||x.id,nx=S.trocas.find(o=>(o.g||o.id)===g0&&o.nota),NB=`<button class="trnote${nx?'':' tn0'}" data-a="trnota" data-g="${g0}">${nx?'“'+esc(nx.nota)+'”':'+ nota'}</button>`;return (()=>{const add=x.para.filter(q=>!x.de.includes(q)&&isWork(q)),rem=x.de.filter(q=>!x.para.includes(q)&&isWork(q)),P=S.trocas.filter(o=>(o.g||o.id)===(x.g||x.id)&&o.dia!==k);
     const mine=sg(add,'+')+sg(rem,'−'),nm=esc(x.colega.split(' ')[0]);
     if(!P.length)return`<div class="trl2">${mine}<span class="trc2">⇄ ${nm}</span><span class="mut sm">${x.acordo==='deve'||!add.length?'fica a dever':'fica a dever-lhe'}</span></div>`;
-    return P.map(o=>{const oa=o.para.filter(q=>!o.de.includes(q)&&isWork(q)),orr=o.de.filter(q=>!o.para.includes(q)&&isWork(q));return`<button class="trl2" data-a="goday" data-k="${o.dia}">${mine}<span class="trc2">⇄ ${nm}</span>${sg(oa,'+')}${sg(orr,'−')}<span class="trd2">${dShort(o.dia)} ›</span></button>`}).join('')}).join('');
+    return P.map(o=>{const oa=o.para.filter(q=>!o.de.includes(q)&&isWork(q)),orr=o.de.filter(q=>!o.para.includes(q)&&isWork(q));return`<button class="trl2" data-a="goday" data-k="${o.dia}">${mine}<span class="trc2">⇄ ${nm}</span>${sg(oa,'+')}${sg(orr,'−')}<span class="trd2">${dShort(o.dia)} ›</span></button>`}).join('')})()+NB}).join('');
   return`<div class="trbox tb3">${head}${lines}</div>`}
 /* troca: mostra só o que mudou nesse dia */
 const trDiff=x=>{const rem=x.de.filter(c=>!x.para.includes(c)),add=x.para.filter(c=>!x.de.includes(c)),lab=`<span class="trd">${dShort(x.dia)}</span>`;
@@ -1018,7 +1021,7 @@ const trRow=(de,para,lab)=>`<div class="trw">${lab?`<span class="trd">${lab}</sp
 const desc=t=>`${t.de.join(' + ')||'livre'} → <b>${t.para.join(' + ')||'livre'}</b>`;
 function renderTrocas(){{const n=S.trocas.length;$('#trE').hidden=!!n;$('#trlC').hidden=!n;}const G={};S.trocas.forEach(t=>(G[t.g]=G[t.g]||[]).push(t));
   const tk=iso(now.getFullYear(),now.getMonth(),now.getDate()),gs=Object.values(G).map(a=>a.sort((x,y)=>x.dia.localeCompare(y.dia))).sort((a,b)=>b[0].dia.localeCompare(a[0].dia));
-  const item=a=>`<div class="li"><div class="grow"><b>${esc(a[0].colega)}</b> ${a[0].acordo==='devo'?'<span class="pill w">devo</span>':a[0].acordo==='devem'?'<span class="pill">deve-me</span>':''}${a.map(t=>trDiff(t)).join('')}</div><button class="btn s" data-a="trdel" data-g="${a[0].g}" aria-label="Apagar troca">Apagar</button></div>`;
+  const item=a=>`<div class="li"><div class="grow"><b>${esc(a[0].colega)}</b> ${a[0].acordo==='devo'?'<span class="pill w">devo</span>':a[0].acordo==='devem'?'<span class="pill">deve-me</span>':''}${a.map(t=>trDiff(t)).join('')}${(a.find(t=>t.nota)||{}).nota?`<p class="trnote" style="border:0;padding:2px 0 0">“${esc(a.find(t=>t.nota).nota)}”</p>`:''}</div><button class="btn s" data-a="trdel" data-g="${a[0].g}" aria-label="Apagar troca">Apagar</button></div>`;
   const fut=gs.filter(a=>a[a.length-1].dia>=tk),past=gs.filter(a=>a[a.length-1].dia<tk);
   $('#trl').innerHTML=(fut.length?fut.map(item).join(''):'<p class="mut sm" style="margin:0">Sem trocas.</p>')+(past.length?`<details><summary>Anteriores (${past.length})</summary>${past.map(item).join('')}</details>`:'');
   const B={};gs.forEach(a=>{const t=a[0];if(t.pago||(t.acordo!=='devo'&&t.acordo!=='devem'))return;B[t.colega]=(B[t.colega]||[]).concat(t)});
@@ -1033,7 +1036,7 @@ function compClash(k,cs){const[y,m,d]=pIso(k),w=get(y,m,d).filter(c=>WK.has(info
 function compBars(k,cs){const all=cs.some(x=>!cPer(x)),x=compClash(k,cs)?' x':'',tt=esc(cs.map(c=>c.txt||'Compromisso').join(', '));
   if(all)return`<span class="cwrap"><span class="cbar${x}" title="${tt}">★</span></span>`;
   const on=[0,1,2,3].map(i=>cs.some(c=>cPer(c).includes(PORD[i])));let h='';
-  for(let i=0;i<4;i++){if(!on[i]||(i>0&&on[i-1]))continue;let j=i;while(j<3&&on[j+1])j++;h+=`<span class="cbar${x}" title="${tt}" style="top:${i*25}%;bottom:${(3-j)*25}%">★</span>`}return`<span class="cwrap p">${h}</span>`}
+  for(let i=0;i<4;i++){if(!on[i]||(i>0&&on[i-1]))continue;let j=i;while(j<3&&on[j+1])j++;h+=`<span class="cbar${x}" title="${tt}" style="top:${i*25}%;bottom:${(3-j)*25}%">★</span>`}h=h.replace(/★(?=[\s\S]*★)/g,'');return`<span class="cwrap p">${h}</span>`}
 function compSheet(k,id){const c=id?S.comp.find(x=>x.id===id):null;k=c?c.ini:(k||iso(vy,vm,1));
   open(`<h2>${c?'Compromisso':'Novo compromisso'}</h2><label for="ctx">O quê <span class="mut" style="font-weight:400">(opcional)</span></label><input type="text" id="ctx" maxlength="80" value="${esc(c?c.txt:'')}" placeholder="Ex.: consulta, aniversário, viagem">
   <div class="row" style="margin-top:0"><div class="grow"><label for="ci">De</label><input type="date" id="ci" value="${k}"></div><div class="grow"><label for="cf">Até</label><input type="date" id="cf" value="${c?(c.fim||c.ini):k}"></div></div>
@@ -1207,6 +1210,8 @@ document.addEventListener('click',async e=>{
   if(a==='agsel'){S.agSel=ds.id;save();return renderAg()}
   if(a==='agnew')return open(`<h2>Novo calendário</h2><p class="mut sm" style="margin-top:0">Propõe dias livres conforme os teus turnos.</p>${`<div class="row" style="margin-top:4px"><button class="btn" data-a="calnew" data-t="acu">Acumulação</button><button class="btn" data-a="calnew" data-t="gin">Ginásio</button><button class="btn" data-a="calnew" data-t="">Outro</button></div>`}`);
   if(a==='tshow'){T.showW=1;return drawW()}
+  if(a==='trnota'){const g=ds.g,x=S.trocas.find(o=>(o.g||o.id)===g&&o.nota);const d0=(S.trocas.find(o=>(o.g||o.id)===g)||{}).dia;return open(`<h2>Nota da troca</h2><input type="text" id="trn" maxlength="120" value="${esc(x?x.nota:'')}" placeholder="Escreve uma nota"><div class="row"><button class="btn pri" data-a="trnok" data-g="${g}" data-k="${d0||''}">Guardar</button><button class="btn" data-a="close">Cancelar</button></div>`)}
+  if(a==='trnok'){const v=$('#trn').value.trim();S.trocas.forEach(o=>{if((o.g||o.id)===ds.g){if(v)o.nota=v;else delete o.nota}});save();close();render();const[y,m,d]=pIso(ds.k);if(y===vy&&m===vm)daySheet(d);return}
   if(a==='tver'){const[y,m]=pIso(ds.k||T.k||iso(vy,vm,1));TV={n:ds.n,y,m};return tverDraw()}
   if(a==='tvnav'){const ks=Object.keys(S.team||{}).sort(),i=ks.indexOf(mk(TV.y,TV.m))+(+ds.v);if(ks[i]){const[y,m]=ks[i].split('-').map(Number);TV.y=y;TV.m=m-1;tverDraw()}return}
   if(a==='equipa'){EQd=+ds.d||1;$('#sh').innerHTML='<div class="eqf"></div>';return equipaDraw()}
@@ -1294,7 +1299,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=123,NOVO='Dia: ver quem trabalha';
+const APPV=124,NOVO='Trocas com nota';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
