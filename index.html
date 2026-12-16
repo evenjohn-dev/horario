@@ -828,6 +828,7 @@ function renderCal(){$('#mt').innerHTML=MESES[vm]+' <span class="yr">'+vy+'</spa
 function fitCal(){const g=$('#grid');if(!g||$('#v-cal').hidden||$('#empty').innerHTML)return;const rows=Math.ceil(g.querySelectorAll('.day').length/7);if(!rows)return;
   const top=g.getBoundingClientRect().top+scrollY,wdH=(g.querySelector('.wd')||{}).offsetHeight||20,foot=108+66,avail=innerHeight-top-foot-wdH-rows*4;
   const h=Math.max(64,Math.min(120,Math.floor(avail/rows)));g.style.setProperty('--dh',h+'px')}
+setTimeout(()=>{try{if(S.comp&&mergeComp()){save();render()}}catch(e){}},0);
 if((S.harm||0)<2){Object.entries(S.cod||{}).forEach(([c,o])=>{const h=harmOf(c,o.t);if(h)o.c=h});S.harm=2;try{save()}catch(e){}}
 addEventListener('resize',()=>fitCal());
 
@@ -1033,6 +1034,7 @@ function renderTrocas(){{const n=S.trocas.length;$('#trE').hidden=!!n;$('#trlC')
 const PORD='NMTS';
 function perTypes(){const T={};Object.values(S.cod).forEach(i=>{if(i.h&&WK.has(i.t)){const a=i.h[0],b=i.h[1]<=i.h[0]?i.h[1]+24:i.h[1];T[i.t]=T[i.t]?[Math.min(T[i.t][0],a),Math.max(T[i.t][1],b)]:[a,b]}});return PORD.split('').filter(t=>T[t]).map(t=>[t,T[t]])}
 const cPer=x=>(x.per&&x.per.length)?x.per:null;
+function mergeComp(){const M={},o=[];let ch=0;(S.comp||[]).forEach(c=>{const k=(c.txt||'').trim().toLowerCase()+'|'+c.ini+'|'+(c.fim||c.ini),m=M[k];if(!m){M[k]=c;o.push(c);return}ch=1;m.per=(!cPer(m)||!cPer(c))?[]:[...new Set([...m.per,...c.per])]});if(ch)S.comp=o;return ch}
 function compClash(k,cs){const[y,m,d]=pIso(k),w=get(y,m,d).filter(c=>WK.has(info(c).t)).map(c=>info(c).t);return cs.some(x=>{const p=cPer(x);return p?w.some(t=>p.includes(t)):w.length>0})}
 function compBars(k,cs){const all=cs.some(x=>!cPer(x)),x=compClash(k,cs)?' x':'',tt=esc(cs.map(c=>c.txt||'Compromisso').join(', '));
   if(all)return`<span class="cwrap"><span class="cbar${x}" title="${tt}">★</span></span>`;
@@ -1227,7 +1229,7 @@ document.addEventListener('click',async e=>{
   if(a==='pago'){if(await ask('Marcar as contas com '+esc(ds.n)+' como saldadas?','Saldar')){S.trocas.forEach(t=>{if(t.colega===ds.n)t.pago=true});save();render()}return}
   if(a==='comp')return compSheet(ds.d);
   if(a==='compedit')return compSheet(null,ds.id);
-  if(a==='compok'){const t=$('#ctx').value.trim(),i=$('#ci').value;let f=$('#cf').value||i;if(!i)return toast('Escolhe o dia');if(f<i)f=i;const c=ds.id&&S.comp.find(x=>x.id===ds.id);const per=chipSel('cper');if(c)Object.assign(c,{txt:t,ini:i,fim:f,per});else S.comp.push({id:uid(),txt:t,ini:i,fim:f,per});save();close();render();const bad=[];for(let q=i;q<=f;q=(()=>{const[a,b2,d2]=pIso(q);return iso(a,b2,d2+1)})()){if(compClash(q,[{per}]))bad.push(pIso(q)[2])}if(bad.length)toast('★ Tens turno nesse período: dia'+(bad.length>1?'s ':' ')+bad.join(', '));return}
+  if(a==='compok'){const t=$('#ctx').value.trim(),i=$('#ci').value;let f=$('#cf').value||i;if(!i)return toast('Escolhe o dia');if(f<i)f=i;const c=ds.id&&S.comp.find(x=>x.id===ds.id);const per=chipSel('cper');if(c)Object.assign(c,{txt:t,ini:i,fim:f,per});else S.comp.push({id:uid(),txt:t,ini:i,fim:f,per});mergeComp();save();close();render();const bad=[];for(let q=i;q<=f;q=(()=>{const[a,b2,d2]=pIso(q);return iso(a,b2,d2+1)})()){if(compClash(q,[{per}]))bad.push(pIso(q)[2])}if(bad.length)toast('★ Tens turno nesse período: dia'+(bad.length>1?'s ':' ')+bad.join(', '));return}
   if(a==='compdel'){S.comp=S.comp.filter(x=>x.id!==ds.id);save();close();render();return}
   if(a==='row')return useRow(+ds.i);
   if(a==='code')return codesSheet([ds.c],'Turno '+ds.c);
@@ -1300,7 +1302,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=129,NOVO='Hoje com moldura';
+const APPV=130,NOVO='Compromissos iguais juntos';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
