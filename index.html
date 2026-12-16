@@ -896,9 +896,7 @@ function daySheet(d){const k=iso(vy,vm,d),c=get(vy,vm,d),b=base(vy,vm,d),tr=trDe
   const af=autoF(vy,vm,d),lines=af?`<div class="li"><i class="sw" style="background:${color(af)};color:${ink(color(af))}">${esc(af)}</i><div class="grow">Folga por troca<div class="mut sm">${esc(info(af).d||'')} · conforme a tua semana</div></div></div>`:sortC(c).map(x=>{const i=info(x),cc=color(x);return`<div class="li"><i class="sw" style="background:${cc};color:${ink(cc)}">${esc(x)}</i><div class="grow">${esc(TIPOS[i.t][0])}${i.d?' · '+esc(i.d):''}<div class="mut sm">${hTxt(i.h)}</div></div>${(()=>{const e=codeExtra(vy,vm,d,x);return RD().base&&i.h?`<b class="xe${e?'':' z'}">${e?'+'+eur(e):'0 €'}</b>`:''})()}</div>`}).join('')||'<p class="mut">Sem turnos.</p>';
   open(`<h2>${cap(dLong(vy,vm,d))}</h2>${f?`<p style="color:var(--fer);margin:0;font-weight:700">${f}</p>`:''}${!f&&tolDia(vy,vm,d)?`<p style="color:#d9822b;margin:0;font-weight:700">${esc(tolDia(vy,vm,d))}</p><p class="mut sm" style="margin:2px 0 0">${tpH(vy,vm,d)?'Trabalhas: +'+String(tpH(vy,vm,d)).replace('.',',')+'h para o banco de horas':'Dia livre'}</p>`:''}
   ${lines}
-  ${(()=>{const cd=corDia(vy,vm,d),L=[],seen=new Set();Object.entries(S.corMap||{}).forEach(([c,v])=>{const n=(v&&v.n||'').trim();if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());L.push([c,n])}});const wk=get(vy,vm,d).some(x=>WK.has(info(x).t));
-    if(!L.length||!wk)return cd?`<p class="sm" style="margin:6px 0"><i class="sw" style="background:${rgbC(cd.c)};display:inline-block;width:14px;min-width:14px;height:14px;vertical-align:-2px"></i> ${esc(cd.n)}</p>`:'';
-    return`<div class="lugs">${L.map(([c,n])=>{const on=cd&&cd.n.toLowerCase()===n.toLowerCase();return`<button class="lug${on?' on':''}" data-a="lugar" data-d="${d}" data-c="${c}" style="--lc:${rgbC(c)}"><i></i>${esc(n)}</button>`}).join('')}</div>`})()}
+  ${(()=>{const cd=corDia(vy,vm,d);return cd?`<p class="sm" style="margin:6px 0"><i class="sw" style="background:${rgbC(cd.c)};display:inline-block;width:14px;min-width:14px;height:14px;vertical-align:-2px"></i> ${esc(cd.n)}</p>`:''})()}
   ${tr.length?trDay(k,c,d):''}
   ${xcAt(vy,vm,d).map(o=>`<div class="li"><i class="sw" style="background:${o.c.cor};color:${ink(o.c.cor)}">${esc(o.c.sig)}</i><div class="grow">${esc(o.c.nome)}</div><span class="mut sm">${(()=>{const e=ent(o.c,o.h);return e?(isTu(o.c)?esc(e[2])+' · ':'')+xHrs(e):''})()}</span></div>`).join('')}
   ${cp.map(x=>`<div class="li"><b style="color:var(--star)">★</b><div class="grow">${esc(x.txt||'Compromisso')}<div class="mut sm">${dShort(x.ini)}${x.fim&&x.fim!==x.ini?' – '+dShort(x.fim):''}</div></div><button class="btn s" data-a="compedit" data-id="${x.id}">Editar</button></div>`).join('')}
@@ -906,8 +904,9 @@ function daySheet(d){const k=iso(vy,vm,d),c=get(vy,vm,d),b=base(vy,vm,d),tr=trDe
     return`<div class="tsum"><b>+${eur(tot)}</b> <span class="mut sm">extra neste dia</span>${(X.pv||[]).map((w,i)=>`<div class="sm">Prevenção ${hTxt([w[0],w[1]])} <button class="btn s" data-a="hxrm" data-d="${d}" data-k="pv" data-i="${i}">✕</button></div>`).join('')}${o.pv?`<div class="sm">Prevenção: ${eur(o.pv)}</div>`:''}${(X.at||[]).map((t,i)=>`<div class="sm">${t.q}× ${esc(t.n)} <button class="btn s" data-a="hxrm" data-d="${d}" data-k="at" data-i="${i}">✕</button></div>`).join('')}${o.at?`<div class="sm">Atos: ${eur(o.at)}</div>`:''}</div>
     <div class="row">${r.prevOn?`<button class="btn s" data-a="hx" data-d="${d}" data-k="pv">+ Prevenção</button>`:''}${(r.atos||[]).length?`<button class="btn s" data-a="atsh" data-d="${d}">+ Atos</button>`:''}</div>`})()}
   ${acts(d,k)}`)}
+function lugsL(){const L=[],seen=new Set();Object.entries(S.corMap||{}).forEach(([c,v])=>{const n=(v&&v.n||'').trim();if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());L.push([c,n])}});return L}
 function editSheet(d){const k=iso(vy,vm,d),tr=trDe(k);
-  open(`<h2>${cap(dLong(vy,vm,d))}</h2><p class="mut sm" style="margin:0">${tr.length?'Turnos depois da troca.':'Escolhe os turnos deste dia.'}</p><div style="margin-top:12px">${chips('e',get(vy,vm,d),true)}</div>
+  open(`<h2>${cap(dLong(vy,vm,d))}</h2><p class="mut sm" style="margin:0">${tr.length?'Turnos depois da troca.':'Escolhe os turnos deste dia.'}</p><div style="margin-top:12px">${chips('e',get(vy,vm,d),true)}</div>${(()=>{const L=lugsL(),cd=corDia(vy,vm,d);if(!L.length)return'';return`<label>Local</label><div class="lugs" id="elug">${L.map(([c,n])=>`<button type="button" class="lug${cd&&cd.n.toLowerCase()===n.toLowerCase()?' on':''}" data-a="lugsel" data-c="${c}" style="--lc:${rgbC(c)}"><i></i>${esc(n)}</button>`).join('')}</div>`})()}
   <div class="row"><button class="btn pri" data-a="editok" data-d="${d}">Guardar</button><button class="btn" data-a="close">Cancelar</button></div>`)}
 
 /* trocas */
@@ -1205,10 +1204,11 @@ document.addEventListener('click',async e=>{
   if(a==='chip'){const box=b.closest('.chips');setTimeout(()=>{if(T&&$('#tS'))drawS()},0);if(!ds.c){box.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b))}else{b.classList.toggle('on');const fr=box.querySelector('.chip.free');if(fr)fr.classList.toggle('on',!box.querySelector('.chip.on:not(.free)'))}return}
   if(a==='addchip'){const inp=sh.querySelector(`[data-new="${ds.g}"]`),c=cleanA(inp.value)[0];if(!c)return;addCode(c);save();const box=sh.querySelector(`[data-grp="${ds.g}"]`);let ch=[...box.querySelectorAll('.chip')].find(x=>x.dataset.c===c);if(!ch){box.insertAdjacentHTML('beforeend',chipB(c,true))}else ch.classList.add('on');const fr=box.querySelector('.chip.free');if(fr)fr.classList.remove('on');inp.value='';return}
   if(a==='edit')return editSheet(+ds.d);
-  if(a==='editok'){normMsg='';const d=+ds.d,k=iso(vy,vm,d),sel=normN(chipSel('e')),tr=trDe(k);if(tr.length)tr[tr.length-1].para=sel;else{const M=S.meses[mk(vy,vm)]=S.meses[mk(vy,vm)]||{};if(sel.length)M[d]=sel;else delete M[d]}save();close();render();if(normMsg)toast('Ajustei: '+normMsg);return}
+  if(a==='editok'){normMsg='';const d=+ds.d,k=iso(vy,vm,d),sel=normN(chipSel('e')),tr=trDe(k);if($('#elug')){S.cores=S.cores||{};const CM=S.cores[mk(vy,vm)]=S.cores[mk(vy,vm)]||{},lo=$('#elug .lug.on');if(lo)CM[d]=lo.dataset.c;else delete CM[d]}if(tr.length)tr[tr.length-1].para=sel;else{const M=S.meses[mk(vy,vm)]=S.meses[mk(vy,vm)]||{};if(sel.length)M[d]=sel;else delete M[d]}save();close();render();if(normMsg)toast('Ajustei: '+normMsg);return}
   if(a==='goday'){const[y,m,d]=pIso(ds.k);vy=y;vm=m;close();render();return daySheet(d)}
   if(a==='troca')return trocaSheet(ds.d);
   if(a==='tjunt'){S.juntar=!S.juntar;save();return drawD()}
+  if(a==='lugsel'){const on=b.classList.contains('on');document.querySelectorAll('#elug .lug').forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on');return}
   if(a==='lugar'){S.cores=S.cores||{};const M=S.cores[mk(vy,vm)]=S.cores[mk(vy,vm)]||{},cd=corDia(vy,vm,+ds.d),nm=(S.corMap[ds.c]||{}).n||'';if(cd&&cd.n.toLowerCase()===nm.toLowerCase())delete M[ds.d];else M[ds.d]=ds.c;save();render();return daySheet(+ds.d)}
   if(a==='agsel'){S.agSel=ds.id;save();return renderAg()}
   if(a==='agnew')return open(`<h2>Novo calendário</h2><p class="mut sm" style="margin-top:0">Propõe dias livres conforme os teus turnos.</p>${`<div class="row" style="margin-top:4px"><button class="btn" data-a="calnew" data-t="acu">Acumulação</button><button class="btn" data-a="calnew" data-t="gin">Ginásio</button><button class="btn" data-a="calnew" data-t="">Outro</button></div>`}`);
@@ -1302,7 +1302,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=130,NOVO='Compromissos iguais juntos';
+const APPV=131,NOVO='Consulta/Biópsias em Mudar';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
