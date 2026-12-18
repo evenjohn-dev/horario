@@ -968,13 +968,13 @@ function withPairs(L){const P=pares();if(!P.length)return{L,auto:[]};const auto=
     P.forEach(([x,y])=>{[[x,y,1],[y,x,-1]].forEach(([a,b,dir])=>{const k2=addDay(t.dia,dir);
       if(add.includes(a)){const e=idx(k2);if(!e.para.includes(b)){e.para=normDay([...e.para.filter(isWork),b]);auto.push([b,k2,'+'])}}
       if(rem.includes(a)){const e=idx(k2);if(e.para.includes(b)){e.para=normDay(e.para.filter(c=>c!==b));auto.push([b,k2,'−'])}}})})});
-  L.forEach(e=>{if(JSON.stringify(e.de)===JSON.stringify(e.para))L.splice(L.indexOf(e),1)});L.sort((a,b)=>a.dia.localeCompare(b.dia));return{L,auto}}
+  for(let i=L.length-1;i>=0;i--){const e=L[i];if(JSON.stringify(e.de)===JSON.stringify(e.para))L.splice(i,1)}L.sort((a,b)=>a.dia.localeCompare(b.dia));return{L,auto}}
 const MT=c=>['M','T'].includes(info(c).t);
 const compMT=(a,b)=>{if(!a.length||!b.length||!a.every(MT)||!b.every(MT))return false;return!a.some(x=>b.some(y=>info(x).t===info(y).t))};
 function tPlan(){const k=T.k,m=T.modo,A=chipSel('dA'),D=chipSel('dD'),L=[];if(!k)return{L,err:'Escolhe o dia'};
   const m1=meC(k);
   if(!T.folga){if(!A.length)return{L,err:'Escolhe o turno que dás'};let p1=m1.filter(c=>!A.includes(c));if(m==='mesmo'){if(!D.length)return{L,err:'Escolhe o turno que fazes'};p1=p1.filter(isWork).concat(D)}L.push({dia:k,de:m1,para:normDay(p1)});
-    if(m==='outro'){if(!T.k2)return{L,err:'Escolhe o dia em que fazes o turno'};if(T.k2===k)return{L,err:'Escolhe outro dia'};if(!D.length)return{L,err:'Escolhe o turno que fazes'};const m2=meC(T.k2);L.push({dia:T.k2,de:m2,para:normDay([...m2.filter(c=>!D.includes(c)&&isWork(c)),...D])})}}
+    if(m==='outro'){if(!T.k2)return{L,err:'Escolhe o dia em que fazes o turno'};if(T.k2===k)return{L,err:'Escolhe outro dia'};if(!D.length)return{L,err:'Escolhe o turno que fazes'};const m2=meC(T.k2);const p2=normDay([...m2.filter(c=>!D.includes(c)&&isWork(c)),...D]);if(JSON.stringify(p2)===JSON.stringify(m2))return{L:[],err:'Nesse dia já fazes '+D.join('+')};L.push({dia:T.k2,de:m2,para:p2})}}
   else{if(!A.length)return{L,err:'Escolhe o turno que fazes'};L.push({dia:k,de:m1,para:normDay([...m1.filter(isWork),...A,...m1.filter(c=>!isWork(c)).filter(()=>false)])});
     if(m==='outro'){if(!T.k2)return{L,err:'Escolhe o dia em que te fazem o turno'};if(T.k2===k)return{L,err:'Escolhe outro dia'};if(!D.length)return{L,err:'Escolhe o turno que te fazem'};const m2=meC(T.k2);L.push({dia:T.k2,de:m2,para:normDay(m2.filter(c=>!D.includes(c)))})}}
   const W=withPairs(L);return{L:W.L,A,D,auto:W.auto}}
@@ -1297,7 +1297,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=135,NOVO='Turnos: acrescentar e extra no mesmo sítio';
+const APPV=136,NOVO='Correção nas trocas';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
