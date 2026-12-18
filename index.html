@@ -360,6 +360,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .day.tol .dn::after{font-size:11px}
 .erow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.erow .sw{min-width:44px}.erow .grow{flex:1}.xtg{font:600 12px system-ui;letter-spacing:.04em;padding:7px 10px;border:1px solid var(--line);background:none;color:var(--mut);border-radius:3px}.xtg.on{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}.erm{border:0;background:none;color:var(--mut);font-size:16px;padding:6px 4px}.eoth summary{font-size:13px;color:var(--mut);margin-top:12px;cursor:pointer}
 .tmes{flex-basis:100%;grid-column:1/-1;width:100%;font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:6px 0 -2px}
+.cvme{margin-top:auto;font:600 10px/1.2 system-ui;letter-spacing:.04em;color:var(--mut);display:flex;align-items:center;gap:3px;flex-wrap:wrap}.cvme i{display:inline-block;width:6px;height:6px;border-radius:1px}
 </style>
 </head>
 <body>
@@ -935,8 +936,8 @@ let TV={n:'',y:0,m:0};
 function tverDraw(){const{n,y,m}=TV,M=(S.team||{})[mk(y,m)],ks=Object.keys(S.team||{}).sort(),i=ks.indexOf(mk(y,m)),off=(new Date(y,m,1).getDay()+6)%7,tk=iso(now.getFullYear(),now.getMonth(),now.getDate());
   let g=WDS.map(w=>`<div class="cvh">${w[0]}</div>`).join('')+'<div class="cve"></div>'.repeat(off);let nt=0;
   for(let d=1;d<=dim(y,m);d++){const k=iso(y,m,d),h=M?(teamC(n,k)||[]):[],we=[0,6].includes(new Date(y,m,d).getDay())||!!fer(y,m,d),w=h.filter(isWork);nt+=w.length;
-    g+=`<div class="cvd${we?' we':''}${k===tk?' hj':''}"><span>${d}</span>${(w.length?w:h).map(c=>`<i class="sw${isWork(c)?'':' lv'}" style="${isWork(c)?`background:${color(c)};color:${ink(color(c))}`:''}">${esc(c)}</i>`).join('')}</div>`}
-  $('#sh3').innerHTML=`<div class="cvt"><div><h2 style="margin:0">${esc(n)}</h2><p class="mut sm" style="margin:2px 0 0">${MESES[m]} ${y}${M?` · ${nt} turnos`:' · sem escala'}</p></div></div>${M?`<div class="cvg">${g}</div>`:'<p class="mut">Não há escala deste mês.</p>'}<div class="row"><button class="btn" data-a="tvclose">Fechar</button></div>`;
+    g+=`<div class="cvd${we?' we':''}${k===tk?' hj':''}"><span>${d}</span>${(w.length?w:h).map(c=>`<i class="sw${isWork(c)?'':' lv'}" style="${isWork(c)?`background:${color(c)};color:${ink(color(c))}`:''}">${esc(c)}</i>`).join('')}${(()=>{const me=meC(k).filter(isWork);return me.length?`<b class="cvme">${me.map(c=>`<i style="background:${color(c)}"></i>${esc(c)}`).join(' ')}</b>`:''})()}</div>`}
+  $('#sh3').innerHTML=`<div class="cvt"><div><h2 style="margin:0">${esc(n)}</h2><p class="mut sm" style="margin:2px 0 0">${MESES[m]} ${y}${M?` · ${nt} turnos`:' · sem escala'}</p>${M?'<p class="mut sm" style="margin:2px 0 0">Em baixo, pequeno: o teu turno</p>':''}</div></div>${M?`<div class="cvg">${g}</div>`:'<p class="mut">Não há escala deste mês.</p>'}<div class="row"><button class="btn" data-a="tvclose">Fechar</button></div>`;
   $('#ov3').classList.add('on')}
 /* quem pode trocar neste dia e o que o colega faz */
 function drawW(){const el=$('#tW');if(!el||!T.k)return;const tk=iso(now.getFullYear(),now.getMonth(),now.getDate());
@@ -1298,7 +1299,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=137,NOVO='Trocas: mês nos dias sugeridos';
+const APPV=138,NOVO='Horário do colega com o teu';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
