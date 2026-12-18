@@ -809,7 +809,7 @@ function fitCal(){const g=$('#grid');if(!g||$('#v-cal').hidden||$('#empty').inne
   const top=g.getBoundingClientRect().top+scrollY,wdH=(g.querySelector('.wd')||{}).offsetHeight||20,foot=108+66,avail=innerHeight-top-foot-wdH-rows*4;
   const h=Math.max(64,Math.min(120,Math.floor(avail/rows)));g.style.setProperty('--dh',h+'px')}
 setTimeout(()=>{try{if(S.comp&&mergeComp()){save();render()}}catch(e){}},0);
-if(!S.refU1){S.refU1=1;if(S.rend&&S.rend.refAtraso!==false&&S.rend.refAtraso!=='uteis')S.rend.refAtraso='uteis';try{save()}catch(e){}}
+if(!S.refU2){S.refU1=S.refU2=1;if(S.rend)S.rend.refAtraso='uteis';try{save()}catch(e){}}
 if((S.harm||0)<2){Object.entries(S.cod||{}).forEach(([c,o])=>{const h=harmOf(c,o.t);if(h)o.c=h});S.harm=2;try{save()}catch(e){}}
 addEventListener('resize',()=>fitCal());
 
@@ -1301,7 +1301,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=139,NOVO='Subsídio de refeição por dias úteis';
+const APPV=140,NOVO='Subsídio de refeição por dias úteis';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
