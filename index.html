@@ -661,7 +661,7 @@ function prefOk(){const t={};['M','T','S','N'].forEach(k=>{const b=sh.querySelec
   S.juntar=$('#pjun').checked;S.pref={t,nao:chipSel('pnao').map(Number),fds:$('#pfds').checked,desc:+$('#pdesc').value,max:+$('#pmax').value};save();close();render();toast('Preferências guardadas')}
 
 /* rendimento */
-const RDEF={sit:'s',extraAtraso:true,refAtraso:'uteis',noite:'div',sind:false,sindP:1,base:0,hs:35,ref:6.15,refAuto:true,cartao:false,ss:11,adse:true,adsePct:3.5,irsT:'I',dep:0,qNU:50,qFD:50,qFN:100,prev:50,ferH:7,minRef:3.5,outros:[{n:'Parque',v:0}]};
+const RDEF={sit:'s',extraAtraso:true,refAtraso:true,noite:'div',sind:false,sindP:1,base:0,hs:35,ref:6.15,refAuto:true,cartao:false,ss:11,adse:true,adsePct:3.5,irsT:'I',dep:0,qNU:50,qFD:50,qFN:100,prev:50,ferH:7,minRef:3.5,outros:[{n:'Parque',v:0}]};
 const RD=()=>({...RDEF,...(S.rend||{}),outros:(S.rend&&S.rend.outros)||RDEF.outros});
 const IRS={I:[[920,0,0],[1042,.125,'f1'],[1108,.157,'f2'],[1154,.157,94.71],[1212,.212,158.18],[1819,.241,193.33],[2119,.311,320.66],[2499,.349,401.19],[3305,.3836,487.66],[5547,.3969,531.62],[20221,.4495,893.75],[1e12,.4717,1272.31]],
  II:[[920,0,0],[1042,.125,'f1'],[1108,.157,'f2'],[1154,.157,94.71],[1212,.212,158.18],[1819,.241,193.33],[2119,.311,320.66],[2499,.349,401.19],[3305,.3836,487.66],[5547,.3969,531.62],[20221,.4495,823.40],[1e12,.4717,1272.31]],
@@ -739,7 +739,7 @@ function rendSheet(){const r=RD(),f=(id,l,v)=>`<div class="grow"><label for="${i
   <details style="margin-top:12px"><summary>Atos / produção adicional (ex.: SIGIC)</summary><p class="mut sm" style="margin:0 0 6px">Valor por ato.</p><div id="ral">${(r.atos||[]).map(atRow).join('')}</div><button type="button" class="btn s" data-a="ratadd">+ Tipo de ato</button></details>
   <h3>Configurações</h3>
   <div class="row" style="margin-top:0">${sel('rex','Horas de qualidade, extra e prevenção são pagas',r.extraAtraso!==false?1:0,[[1,'Após 1 mês'],[0,'No mesmo mês']])}</div>
-  <div class="row" style="margin-top:0">${sel('rrf','Subsídio de refeição conta os dias',r.refAtraso==='uteis'?'u':r.refAtraso!==false?1:0,[['u','Úteis do mês (como no hospital)'],[1,'Trabalhados no mês anterior'],[0,'Trabalhados no próprio mês']])}</div>
+  <div class="row" style="margin-top:0">${sel('rrf','Subsídio de refeição conta os dias',r.refAtraso!==false?1:0,[[1,'Do mês anterior'],[0,'Do próprio mês']])}</div>
   <div class="row" style="margin-top:0">${sel('rnt','Noite que passa para o mês seguinte',r.noite||'div',[['div','Dividida entre os dois meses'],['inicio','Toda no mês em que começa']])}</div>
   <div class="row"><button class="btn pri" data-a="rendok">Gravar alterações</button><button class="btn" data-a="close">Cancelar</button></div>`);
   $('#rsin').onchange=()=>{$('#rsinv').hidden=$('#rsin').value!=='1'};
@@ -809,7 +809,7 @@ function fitCal(){const g=$('#grid');if(!g||$('#v-cal').hidden||$('#empty').inne
   const top=g.getBoundingClientRect().top+scrollY,wdH=(g.querySelector('.wd')||{}).offsetHeight||20,foot=108+66,avail=innerHeight-top-foot-wdH-rows*4;
   const h=Math.max(64,Math.min(120,Math.floor(avail/rows)));g.style.setProperty('--dh',h+'px')}
 setTimeout(()=>{try{if(S.comp&&mergeComp()){save();render()}}catch(e){}},0);
-if(!S.refU2){S.refU1=S.refU2=1;if(S.rend)S.rend.refAtraso='uteis';try{save()}catch(e){}}
+if(!S.refU3){S.refU1=S.refU2=S.refU3=1;if(S.rend&&S.rend.refAtraso==='uteis')S.rend.refAtraso=true;try{save()}catch(e){}}
 if((S.harm||0)<2){Object.entries(S.cod||{}).forEach(([c,o])=>{const h=harmOf(c,o.t);if(h)o.c=h});S.harm=2;try{save()}catch(e){}}
 addEventListener('resize',()=>fitCal());
 
@@ -1301,7 +1301,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=140,NOVO='Subsídio de refeição por dias úteis';
+const APPV=141,NOVO='Subsídio de refeição como antes';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
