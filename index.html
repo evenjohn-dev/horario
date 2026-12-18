@@ -361,6 +361,8 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .erow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.erow .sw{min-width:44px}.erow .grow{flex:1}.xtg{font:600 12px system-ui;letter-spacing:.04em;padding:7px 10px;border:1px solid var(--line);background:none;color:var(--mut);border-radius:3px}.xtg.on{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}.erm{border:0;background:none;color:var(--mut);font-size:16px;padding:6px 4px}.eoth summary{font-size:13px;color:var(--mut);margin-top:12px;cursor:pointer}
 .tmes{flex-basis:100%;grid-column:1/-1;width:100%;font:600 11px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:6px 0 -2px}
 .cvme{margin-top:auto;font:600 10px/1.2 system-ui;letter-spacing:.04em;color:var(--mut);display:flex;align-items:center;gap:3px;flex-wrap:wrap}.cvme i{display:inline-block;width:6px;height:6px;border-radius:1px}
+.sw.og{position:relative}.sw.og::after,.ogd{content:'';position:absolute;right:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 1.5px var(--card)}.ogd{position:relative;display:inline-block;right:0;top:-1px;margin-right:4px}.trleg{margin:8px 0 0}.tb4 .trg+.trg{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.trn{margin-bottom:4px}.trlk{display:flex;align-items:center;gap:6px;width:100%;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left}.trlk .mut{margin-left:auto}.trmn{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.trmn .ib{background:none;border:0;font-size:22px;color:var(--ink);padding:4px 10px}
+.trbox.tb4{display:block}.tb4 .trg{display:block}.tb4 .trw{margin:6px 0}.tb4 .trnote{display:block;padding-left:0!important}
 </style>
 </head>
 <body>
@@ -547,7 +549,7 @@ function renderAg(){$('#amt').innerHTML=MESES[vm]+' <span class="yr">'+vy+'</spa
   const TABS=S.cals.length?`<div class="atabs">${S.cals.map(c=>`<button class="atab${c.id===S.agSel?' on':''}" data-a="agsel" data-id="${c.id}" style="--cx:${c.cor}"><i></i>${esc(c.nome)}</button>`).join('')}<button class="atab add" data-a="agnew" aria-label="Novo calendário">+</button></div>`:'';
   $('#agl').innerHTML=S.cals.length?TABS+S.cals.filter(c=>c.id===S.agSel).map(c=>{const conf=xcGet(c.id,vy,vm),X=xsFill(c,vy,vm),ci=ink(c.cor);const RU=isTu(c)&&c.tu.length>1?[...new Set(c.tu.map(t=>{const h=((t.a%24)+24)%24;return h<7.5?0:h<14?1:h<20?2:3}))].sort():[0,1,2,3];let g=WDS.map(w=>`<div class="wd">${w}</div>`).join('');for(let i=0;i<first;i++)g+='<div class="mc blank"></div>';
     for(let d=1;d<=n;d++){const k=iso(vy,vm,d),past=k<tk;const can=slots(c,vy,vm,d).length>0&&limCount(c,vy,vm,d);let cl='no',lab='';if(conf[d]!=null){cl='ok';lab=xLab(c,conf[d])}else if(X[d]!=null&&can){cl='pr';lab=(c.dur||isTu(c)&&c.tu.length>1)?xLab(c,xsH(c,vy,vm,d,X[d])):''}else if(can){cl='';if(isTu(c)&&c.tu.length>1&&!c.livre){const sl2=slots(c,vy,vm,d);lab=sl2.map(v=>(c.tu[v-100].n||'?')[0].toUpperCase()).join(' ')}}
-      const mc=get(vy,vm,d),mw=sortC(mc.filter(isWork)),af0=autoF(vy,vm,d),wl=mw.length?mw:af0?[af0]:mc.slice(0,1),wmk=wl.join(' '),hpl=wl.length?`<span class="hp" style="--hc:${color(wl[0])}">${esc(wl[0])}</span>`:'';const ocf=S.cals.filter(o=>o.id!==c.id).map(o=>{const v=xcGet(o.id,vy,vm)[d];return v==null?'':`<span class="hp ho" style="--hc:${o.cor}">${esc(isTu(o)&&o.tu.length>1?tuIni(o,v):(o.sig||o.nome.slice(0,2)))}</span>`}).join('');const ocb=S.cals.filter(o=>o.id!==c.id).map(o=>{const v=xcGet(o.id,vy,vm)[d];return v==null?'':`<span class="ocb" style="--hc:${o.cor}">${esc(isTu(o)&&o.tu.length>1?tuIni(o,v):(o.sig||o.nome.slice(0,4)))}</span>`}).join('');
+      const mc=get(vy,vm,d),xo=(((S.hx2||{})[k]||{}).ex||[]).map(e=>e[2]).filter(x=>x&&!mc.includes(x)),mw=sortC([...mc.filter(isWork),...xo]),af0=autoF(vy,vm,d),wl=mw.length?mw:af0?[af0]:mc.slice(0,1),wmk=wl.join(' '),hpl=wl.map(x=>`<span class="hp" style="--hc:${color(x)}">${esc(x)}</span>`).join('');const ocf=S.cals.filter(o=>o.id!==c.id).map(o=>{const v=xcGet(o.id,vy,vm)[d];return v==null?'':`<span class="hp ho" style="--hc:${o.cor}">${esc(isTu(o)&&o.tu.length>1?tuIni(o,v):(o.sig||o.nome.slice(0,2)))}</span>`}).join('');const ocb=S.cals.filter(o=>o.id!==c.id).map(o=>{const v=xcGet(o.id,vy,vm)[d];return v==null?'':`<span class="ocb" style="--hc:${o.cor}">${esc(isTu(o)&&o.tu.length>1?tuIni(o,v):(o.sig||o.nome.slice(0,4)))}</span>`}).join('');
       if(isTu(c)&&c.tu.length>1&&!c.livre){const sl3=can?slots(c,vy,vm,d):[],vals=[...new Set([...sl3,...(conf[d]!=null?[conf[d]]:[]),...(X[d]!=null&&can?[X[d]]:[])])];
         const bars=[[],[],[],[]];vals.forEach(v=>{const e=ent(c,v);if(!e)return;const t=((e[0]%24)+24)%24,ri=t<7.5?0:t<14?1:t<20?2:3,st=conf[d]===v?'ok':X[d]===v?'pr':'po';
           bars[ri].push(`<span class="xb ${st}" data-a="xbar" data-id="${c.id}" data-d="${d}" data-v="${v}">${tuIni(c,v)}</span>`)});
@@ -996,26 +998,23 @@ function trocaOk(){const col=$('#tcol').value.trim(),{L,err}=tPlan();if(err)retu
   const g=uid(),at=Date.now(),ac=T.modo==='deve'?'devem':T.modo==='devo'?'devo':'troca';
   const nota=(($('#tnota')||{}).value||'').trim(),E=L.map(t=>({id:uid(),g,dia:t.dia,colega:col,de:t.de,para:t.para,acordo:ac,at,...(nota?{nota}:{})}));S.trocas.push(...E);save();close();render();
   const bad=E.filter(t=>{const[y2,m2,d2]=pIso(t.dia);const A=avisos(y2,m2).R;return A[d2]||A[d2+1]}).map(t=>dShort(t.dia));toast(bad.length?'Troca guardada · ⚠ falha a regra de descanso ('+bad.join(', ')+')':'Troca guardada')}
-const swc=L=>L.length?L.map(x=>`<i class="sw" style="background:${color(x)};color:${ink(color(x))}">${esc(x)}</i>`).join(''):'<i class="sw lv">livre</i>';
+const swc=(L,O)=>L.length?L.map(x=>`<i class="sw${O&&O.includes(x)?' og':''}" style="background:${color(x)};color:${ink(color(x))}">${esc(x)}</i>`).join(''):'<i class="sw lv">livre</i>';
 /* dia com trocas: esquema antes → depois + uma linha por troca */
-function trDay(k,c,d){const T=S.trocas.filter(x=>x.dia===k).sort((p,q)=>(p.at||0)-(q.at||0)),af=autoF(vy,vm,d),now=c.length?c:af?[af]:[],sg=(L,s)=>L.length?`<span class="sg ${s==='+'?'sp':'sm2'}">${s}</span>${swc(L)}`:'';
-  const head=`<div class="trw trh">${swc(T[0].de)}<span class="ar">→</span>${swc(now)}</div>`;
-  const lines=T.map(x=>{const g0=x.g||x.id,nx=S.trocas.find(o=>(o.g||o.id)===g0&&o.nota),NB=`<button class="trnote${nx?'':' tn0'}" data-a="trnota" data-g="${g0}">${nx?'“'+esc(nx.nota)+'”':'+ nota'}</button>`;return (()=>{const add=x.para.filter(q=>!x.de.includes(q)&&isWork(q)),rem=x.de.filter(q=>!x.para.includes(q)&&isWork(q)),P=S.trocas.filter(o=>(o.g||o.id)===(x.g||x.id)&&o.dia!==k);
-    const mine=sg(add,'+')+sg(rem,'−'),nm=esc(x.colega.split(' ')[0]);
-    if(!P.length)return`<div class="trl2">${mine}<span class="trc2">⇄ ${nm}</span><span class="mut sm">${x.acordo==='deve'||!add.length?'fica a dever':'fica a dever-lhe'}</span></div>`;
-    return P.map(o=>{const oa=o.para.filter(q=>!o.de.includes(q)&&isWork(q)),orr=o.de.filter(q=>!o.para.includes(q)&&isWork(q));return`<button class="trl2" data-a="goday" data-k="${o.dia}">${mine}<span class="trc2">⇄ ${nm}</span>${sg(oa,'+')}${sg(orr,'−')}<span class="trd2">${dShort(o.dia)} ›</span></button>`}).join('')})()+NB}).join('');
-  return`<div class="trbox tb3">${head}${lines}</div>`}
+function trDay(k,c,d){const gs=[...new Set(S.trocas.filter(x=>x.dia===k).map(x=>x.g||x.id))];
+  return`<div class="trbox tb4">${gs.map(g=>{const a=S.trocas.filter(o=>(o.g||o.id)===g).sort((p,q)=>p.dia.localeCompare(q.dia)),nx=a.find(o=>o.nota),t=a[0];
+    return`<div class="trg"><div class="trn"><b>⇄ ${esc(t.colega)}</b>${t.acordo==='devo'?' <span class="pill w">devo</span>':t.acordo==='devem'?' <span class="pill">deve-me</span>':''}</div>${a.map(x=>trDiff(x,x.dia!==k)).join('')}<button class="trnote${nx?'':' tn0'}" data-a="trnota" data-g="${g}">${nx?'“'+esc(nx.nota)+'”':'+ nota'}</button></div>`}).join('')}<p class="mut sm trleg"><i class="ogd"></i> turno original do PDF</p></div>`}
 /* troca: mostra só o que mudou nesse dia */
-const trDiff=x=>{const rem=x.de.filter(c=>!x.para.includes(c)),add=x.para.filter(c=>!x.de.includes(c)),lab=`<span class="trd">${dShort(x.dia)}</span>`;
-  if(!rem.length&&add.length)return`<div class="trw">${lab}<span class="ar">+</span>${swc(add)}</div>`;
-  const af=!x.para.length&&autoF(...pIso(x.dia));return`<div class="trw">${lab}${swc(rem.length?rem:x.de)}<span class="ar">→</span>${swc(add.length?add:af?[af]:x.para)}</div>`};
+const origOf=k=>{const a=S.trocas.filter(t=>t.dia===k).sort((p,q)=>(p.at||0)-(q.at||0));return a.length?a[0].de:[]};
+const trDiff=(x,link)=>{const O=origOf(x.dia);const rem=x.de.filter(c=>!x.para.includes(c)),add=x.para.filter(c=>!x.de.includes(c)),lab=`<span class="trd">${dShort(x.dia)}</span>`,W=h=>link?`<button class="trw trlk" data-a="goday" data-k="${x.dia}">${h}<span class="mut">›</span></button>`:`<div class="trw">${h}</div>`;
+  if(!rem.length&&add.length)return W(`${lab}<span class="ar">+</span>${swc(add,O)}`);
+  const af=!x.para.length&&autoF(...pIso(x.dia));return W(`${lab}${swc(x.de,O)}<span class="ar">→</span>${swc(x.para.length?x.para:af?[af]:[],O)}`)};
 const trRow=(de,para,lab)=>`<div class="trw">${lab?`<span class="trd">${lab}</span>`:''}${swc(de)}<span class="ar">→</span>${swc(para)}</div>`;
 const desc=t=>`${t.de.join(' + ')||'livre'} → <b>${t.para.join(' + ')||'livre'}</b>`;
 function renderTrocas(){{const n=S.trocas.length;$('#trE').hidden=!!n;$('#trlC').hidden=!n;}const G={};S.trocas.forEach(t=>(G[t.g]=G[t.g]||[]).push(t));
-  const tk=iso(now.getFullYear(),now.getMonth(),now.getDate()),gs=Object.values(G).map(a=>a.sort((x,y)=>x.dia.localeCompare(y.dia))).sort((a,b)=>b[0].dia.localeCompare(a[0].dia));
-  const item=a=>`<div class="li"><div class="grow"><b>${esc(a[0].colega)}</b> ${a[0].acordo==='devo'?'<span class="pill w">devo</span>':a[0].acordo==='devem'?'<span class="pill">deve-me</span>':''}${a.map(t=>trDiff(t)).join('')}${(a.find(t=>t.nota)||{}).nota?`<p class="trnote" style="border:0;padding:2px 0 0">“${esc(a.find(t=>t.nota).nota)}”</p>`:''}</div><button class="btn s" data-a="trdel" data-g="${a[0].g}" aria-label="Apagar troca">Apagar</button></div>`;
+  const tk=iso(now.getFullYear(),now.getMonth(),now.getDate()),mp=vy+'-'+pad(vm+1),gs=Object.values(G).filter(a=>a.some(t=>t.dia.startsWith(mp))).map(a=>a.sort((x,y)=>x.dia.localeCompare(y.dia))).sort((a,b)=>b[0].dia.localeCompare(a[0].dia));
+  const item=a=>`<div class="li"><div class="grow"><b>${esc(a[0].colega)}</b> ${a[0].acordo==='devo'?'<span class="pill w">devo</span>':a[0].acordo==='devem'?'<span class="pill">deve-me</span>':''}${a.map(t=>trDiff(t,1)).join('')}${(a.find(t=>t.nota)||{}).nota?`<p class="trnote" style="border:0;padding:2px 0 0">“${esc(a.find(t=>t.nota).nota)}”</p>`:''}</div><button class="btn s" data-a="trdel" data-g="${a[0].g}" aria-label="Apagar troca">Apagar</button></div>`;
   const fut=gs.filter(a=>a[a.length-1].dia>=tk),past=gs.filter(a=>a[a.length-1].dia<tk);
-  $('#trl').innerHTML=(fut.length?fut.map(item).join(''):'<p class="mut sm" style="margin:0">Sem trocas.</p>')+(past.length?`<details><summary>Anteriores (${past.length})</summary>${past.map(item).join('')}</details>`:'');
+  $('#trl').innerHTML=`<div class="trmn"><button class="ib" data-a="trm" data-v="-1" aria-label="Mês anterior">‹</button><b>${MESES[vm]} ${vy}</b><button class="ib" data-a="trm" data-v="1" aria-label="Mês seguinte">›</button></div>`+(gs.length?gs.map(item).join('')+'<p class="mut sm trleg"><i class="ogd"></i> turno original do PDF</p>':'<p class="mut sm" style="margin:0">Sem trocas neste mês.</p>');
   const B={};gs.forEach(a=>{const t=a[0];if(t.pago||(t.acordo!=='devo'&&t.acordo!=='devem'))return;B[t.colega]=(B[t.colega]||[]).concat(t)});
   const ks=Object.keys(B).sort((a,b)=>a.localeCompare(b,'pt'));
   $('#balC').hidden=!ks.length;$('#bal').innerHTML=ks.length?ks.map(n=>{const v=B[n].reduce((s,t)=>s+(t.acordo==='devem'?1:-1),0);return`<div class="li"><div class="grow"><b>${esc(n)}</b><div class="sm ${v<0?'':'mut'}">${v===0?'Estão quites':v>0?`Deve-te ${v} turno${v>1?'s':''}`:`Deves-lhe ${-v} turno${v<-1?'s':''}`}</div></div><button class="btn s" data-a="pago" data-n="${esc(n)}">Saldar</button></div>`}).join(''):'<p class="mut sm" style="margin:0">Sem contas.</p>'}
@@ -1207,6 +1206,7 @@ document.addEventListener('click',async e=>{
   if(a==='goday'){const[y,m,d]=pIso(ds.k);vy=y;vm=m;close();render();return daySheet(d)}
   if(a==='troca')return trocaSheet(ds.d);
   if(a==='tjunt'){S.juntar=!S.juntar;save();return drawD()}
+  if(a==='trm'){vm+=+ds.v;if(vm<0){vm=11;vy--}if(vm>11){vm=0;vy++}render();renderTrocas();return}
   if(a==='lugsel'){const on=b.classList.contains('on');document.querySelectorAll('#elug .lug').forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on');return}
   if(a==='lugar'){S.cores=S.cores||{};const M=S.cores[mk(vy,vm)]=S.cores[mk(vy,vm)]||{},cd=corDia(vy,vm,+ds.d),nm=(S.corMap[ds.c]||{}).n||'';if(cd&&cd.n.toLowerCase()===nm.toLowerCase())delete M[ds.d];else M[ds.d]=ds.c;save();render();return daySheet(+ds.d)}
   if(a==='agsel'){S.agSel=ds.id;save();return renderAg()}
@@ -1305,7 +1305,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=147,NOVO='Recibo sem o total repetido';
+const APPV=149,NOVO='Trocas mais claras, por mês';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
