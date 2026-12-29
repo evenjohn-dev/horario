@@ -344,7 +344,7 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .eqg{border-top:1px solid var(--line);padding:10px 0}.eqh{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;margin-bottom:6px}.eqh i{width:10px;height:10px;display:inline-block}
 .eql{display:flex;flex-wrap:wrap;gap:6px}.eqn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px system-ui,sans-serif;padding:4px 6px 4px 10px;border-radius:2px}.eqn.me{border-color:var(--ink);font-weight:800}
 .eqn .sw{font-style:normal;font:800 10px/1 system-ui;padding:3px 4px;border-radius:1px}.eqn .lv{background:var(--line);color:var(--mut)}
-.eqf{border-top:1px solid var(--line);padding:10px 0}.eqf summary{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;cursor:pointer;margin-bottom:6px}.m2 .ib{width:30px!important}.m2 .eqb{width:36px!important}
+.eqf{border-top:1px solid var(--line);padding:10px 0}.eqf summary{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;cursor:pointer;margin-bottom:6px;list-style:none;display:flex;align-items:center;gap:8px}.eqf summary::-webkit-details-marker{display:none}.eqf summary::after{content:'›';margin-left:auto;font-size:20px;transition:transform .2s}.eqf[open] summary::after{transform:rotate(90deg)}.m2 .ib{width:30px!important}.m2 .eqb{width:36px!important}
 .m2 h2{font-size:clamp(16px,4.5vw,22px)!important;letter-spacing:.04em!important}.m2 .mtw{overflow:hidden}.m2{gap:2px!important}.m2 .hpdf{padding:0 10px!important}
 .eqrow{display:flex;align-items:center;gap:10px;margin-top:12px;background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);font:600 14.5px system-ui,sans-serif;text-align:left}.eqrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}.eqrow span{margin-left:auto;color:var(--mut);font-size:18px}
 .trnote{display:block;width:100%;text-align:left;background:none;border:0;font:italic 14px system-ui,sans-serif;color:var(--ink)}
@@ -1080,7 +1080,10 @@ function parsePdfItems(pages){let ty=null,tm=null;const rows=[];let prev=null;
     const HL=it.filter(i=>/^(DMA|HD|HE|SALDO|Saldo|HT|HN)$/.test(i.s)&&i.y<hdr[0].y+20&&i.x<hdr[0].x);
     const cx=hdr.map(i=>i.x),sp=(cx[cx.length-1]-cx[0])/(cx.length-1),hy=hdr[0].y,hs=it.map(i=>i.h).sort((a,b)=>a-b),h=hs[hs.length>>1]||8;
     const body=it.filter(i=>i.y>hy+h*.6);
-    const re=hdr.map(i=>i.x0+i.w),cw0=re.length>1?re[1]-re[0]:sp,lb0=re[0]-cw0*1.05,ub=re[re.length-1]+cw0*.3,dayOf=x=>{if(x<lb0||x>ub)return 0;for(let k=0;k<re.length;k++)if(x<=re[k]+cw0*.08)return k+1;return re.length};
+    const re=hdr.map(i=>i.x0+i.w),cw0=re.length>1?re[1]-re[0]:sp,near=x=>{let k=0,bd=1e9;cx.forEach((c,j)=>{const dd=Math.abs(c-x);if(dd<bd){bd=dd;k=j}});return[k,bd]};
+    const cand=body.filter(i=>i.x>=cx[0]-sp*.6&&/[A-Za-z]/.test(i.s)).map(i=>near(i.x)[1]/sp).sort((p,q)=>p-q),cent=!cand.length||cand[cand.length>>1]<.2;
+    const lb0=cent?cx[0]-sp*.6:re[0]-cw0*1.05,ub=cent?cx[cx.length-1]+sp*.6:re[re.length-1]+cw0*.3;
+    const dayOf=x=>{if(x<lb0||x>ub)return 0;if(cent){const[k,bd]=near(x);return bd>sp*.6?0:k+1}for(let k=0;k<re.length;k++)if(x<=re[k]+cw0*.08)return k+1;return re.length};
     const left=body.filter(i=>i.x<lb0),cells=body.filter(i=>i.x>=lb0);
     const anc=[];left.slice().sort((a,b)=>a.y-b.y).forEach(i=>{const a=anc.find(a=>Math.abs(a.y-i.y)<h*.6);if(a)a.t.push(i);else anc.push({y:i.y,t:[i],dias:{}})});
     if(!anc.length)continue;
@@ -1328,7 +1331,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=170,NOVO='Leitura de PDFs melhorada (outros formatos de escala)';
+const APPV=171,NOVO='Corrigida a leitura de dias com dois turnos (ex.: M5 T9c). Volta a importar o PDF de janeiro.';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
