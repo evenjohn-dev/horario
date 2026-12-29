@@ -1062,30 +1062,38 @@ function codesSheet(list,title,sub){open(`<h2>${title}</h2>${sub?`<p class="mut 
 let pdfLib=null,rowsRead=null;
 async function getPdf(){if(pdfLib)return pdfLib;const w=await import('./lib/pdf.worker.min.js');globalThis.pdfjsWorker=globalThis.pdfjsWorker||w;const lib=await import('./lib/pdf.min.js');lib.GlobalWorkerOptions.workerSrc=new URL('./lib/pdf.worker.min.js',location.href).href;pdfLib=lib;return lib}
 const cleanA=v=>(Array.isArray(v)?v:[v]).map(x=>String(x).trim().replace(/[^A-Za-zÀ-ú0-9]/g,'').slice(0,6)).filter(Boolean).slice(0,3);
-function parsePdfItems(pages){let ty=null,tm=null;const rows=[];
+function parsePdfItems(pages){let ty=null,tm=null;const rows=[];let prev=null;
   for(const it of pages){
     const mc=[],yc=[];for(const i of it){const lw=i.s.toLowerCase().trim();MESES.forEach((m,k)=>{if(lw===m.toLowerCase()||lw.startsWith(m.toLowerCase()+' '))mc.push({k,y:i.y,x:i.x})});const yy=i.s.match(/^(20\d\d)$/);if(yy)yc.push({v:+yy[1],y:i.y,x:i.x})}
     const byY={};it.filter(i=>/^\d{1,2}$/.test(i.s)&&+i.s>=1&&+i.s<=31).forEach(i=>{const k=Math.round(i.y/3);(byY[k]=byY[k]||[]).push(i)});
-    let hdr=null;for(const g of Object.values(byY)){const sx=g.slice().sort((a,b)=>a.x-b.x),i1=sx.findIndex(i=>i.s==='1');if(i1<0)continue;
-      const seq=[];for(let j=i1;j<sx.length&&+sx[j].s===seq.length+1;j++)seq.push(sx[j]);if(seq.length>=28&&(!hdr||seq.length>hdr.length))hdr=seq}
+    let hdr=null,d0=1;for(const g of Object.values(byY)){const sx=g.slice().sort((a,b)=>a.x-b.x);
+      for(let i1=0;i1<sx.length;i1++){const st=+sx[i1].s,okS=st===1||(prev&&st===prev.last+1);if(!okS)continue;const seq=[];for(let j=i1;j<sx.length&&+sx[j].s===st+seq.length;j++)seq.push(sx[j]);
+        const need=st===1?(seq.length>=28?28:10):3;if(seq.length>=need&&(!hdr||seq.length>hdr.length)){hdr=seq;d0=st}}}
     if(!hdr)continue;
+    if(d0>1&&prev){const cx2=hdr.map(i=>i.x),sp2=cx2.length>1?(cx2[cx2.length-1]-cx2[0])/(cx2.length-1):20,hy2=hdr[0].y,hs2=it.map(i=>i.h).sort((a,b)=>a-b),h2=hs2[hs2.length>>1]||8;
+      const cl=it.filter(i=>i.y>hy2+h2*.6&&i.x0>=cx2[0]-sp2*.6&&!/^\d{1,2}$/.test(i.s)||(i.y>hy2+h2*.6&&i.x0>=cx2[0]-sp2*.6&&/[A-Za-z]/.test(i.s)));
+      const rg=[];cl.slice().sort((a,b)=>a.y-b.y).forEach(i=>{const r=rg.find(r=>Math.abs(r.y-i.y)<h2*.6);if(r)r.c.push(i);else rg.push({y:i.y,c:[i]})});
+      rg.slice(0,prev.rows.length).forEach((r,ix)=>{const row=prev.rows[ix];r.c.forEach(c=>{let d=0,bd=1e9;cx2.forEach((x,k)=>{const dd=Math.abs(x-c.x);if(dd<bd){bd=dd;d=d0+k}});if(bd>sp2*.6)return;const v=cleanA(c.s.split(/[\s+\/,;&]+/));if(v.length)row.dias[d]=(row.dias[d]||[]).concat(v)})});
+      prev.last=d0+hdr.length-1;continue}
     {const hy0=hdr[0].y,near=a=>a.slice().sort((p,q)=>Math.abs(p.y-hy0)-Math.abs(q.y-hy0))[0];if(tm===null&&mc.length){const c=near(mc);if(Math.abs(c.y-hy0)<40)tm=c.k}if(ty===null&&yc.length){const c=near(yc);if(Math.abs(c.y-hy0)<40)ty=c.v}
       if(tm===null&&mc.length)tm=near(mc).k;if(ty===null&&yc.length)ty=near(yc).v}
     const HL=it.filter(i=>/^(DMA|HD|HE|SALDO|Saldo|HT|HN)$/.test(i.s)&&i.y<hdr[0].y+20&&i.x<hdr[0].x);
     const cx=hdr.map(i=>i.x),sp=(cx[cx.length-1]-cx[0])/(cx.length-1),hy=hdr[0].y,hs=it.map(i=>i.h).sort((a,b)=>a-b),h=hs[hs.length>>1]||8;
     const body=it.filter(i=>i.y>hy+h*.6);
-    const left=body.filter(i=>i.x0+i.w<cx[0]-sp*.5),cells=body.filter(i=>!left.includes(i)&&i.x0>=cx[0]-sp*.5);
+    const re=hdr.map(i=>i.x0+i.w),cw0=re.length>1?re[1]-re[0]:sp,lb0=re[0]-cw0*1.05,ub=re[re.length-1]+cw0*.3,dayOf=x=>{if(x<lb0||x>ub)return 0;for(let k=0;k<re.length;k++)if(x<=re[k]+cw0*.08)return k+1;return re.length};
+    const left=body.filter(i=>i.x<lb0),cells=body.filter(i=>i.x>=lb0);
     const anc=[];left.slice().sort((a,b)=>a.y-b.y).forEach(i=>{const a=anc.find(a=>Math.abs(a.y-i.y)<h*.6);if(a)a.t.push(i);else anc.push({y:i.y,t:[i],dias:{}})});
     if(!anc.length)continue;
-    for(const c of cells){let d=0,bd=1e9;cx.forEach((x,k)=>{const dd=Math.abs(x-c.x);if(dd<bd){bd=dd;d=k+1}});if(bd>sp*.6)continue;
+    for(const c of cells){const d=dayOf(c.x);if(!d)continue;
       let a=anc[0];anc.forEach(q=>{if(Math.abs(q.y-c.y)<Math.abs(a.y-c.y))a=q});if(Math.abs(a.y-c.y)>h*1.5)continue;
       (a.dias[d]=a.dias[d]||[]).push(c)}
     const full=anc.filter(a=>Object.keys(a.dias).length);
     anc.filter(a=>!Object.keys(a.dias).length&&!a.t.some(i=>/\d/.test(i.s))).forEach(a=>{let b=null;full.forEach(q=>{if(Math.abs(q.y-a.y)<h*2.5&&(!b||Math.abs(q.y-a.y)<Math.abs(b.y-a.y)))b=q});if(b)b.t.push(...a.t)});
-    for(const a of full){const dias={},bg={};for(const[k,v] of Object.entries(a.dias)){const bc={};v.forEach(i=>{if(i.bg)bc[i.bg]=(bc[i.bg]||0)+1});const bb=Object.entries(bc).sort((x,y)=>y[1]-x[1])[0];if(bb)bg[k]=bb[0];const arr=cleanA(v.sort((p,q)=>(Math.round(p.y/3)-Math.round(q.y/3))||(p.x0-q.x0)).flatMap(i=>i.s.split(/[\s+\/,;&]+/)));if(arr.length)dias[k]=arr}
+    const pg=[];for(const a of full){const dias={},bg={};for(const[k,v] of Object.entries(a.dias)){const bc={};v.forEach(i=>{if(i.bg)bc[i.bg]=(bc[i.bg]||0)+1});const bb=Object.entries(bc).sort((x,y)=>y[1]-x[1])[0];if(bb)bg[k]=bb[0];const arr=cleanA(v.sort((p,q)=>(Math.round(p.y/3)-Math.round(q.y/3))||(p.x0-q.x0)).flatMap(i=>i.s.split(/[\s+\/,;&]+/)));if(arr.length)dias[k]=arr}
       const nm=a.t.slice().sort((p,q)=>(Math.round(p.y/3)-Math.round(q.y/3))||(p.x0-q.x0)).map(i=>i.s).filter(s=>/[A-Za-zÀ-ú]{2}/.test(s)).join(' ').replace(/^[\d\s]+/,'').replace(/\s+/g,' ').slice(0,60);
-      const vals=Object.values(dias),nd=cx.length;if(vals.filter(v=>v.some(c=>/[A-Za-z]/.test(c))).length>=nd*.5&&!vals.every(v=>v.length===1&&/^[STQD]$/.test(v[0]))){const sal={};HL.forEach(L=>{const c=a.t.filter(i=>/^[-−+]?\d+([.,]\d+)?$/.test(i.s)&&Math.abs(i.x-L.x)<Math.max(12,L.w)).sort((p,q)=>Math.abs(p.x-L.x)-Math.abs(q.x-L.x))[0];if(c)sal[L.s]=parseFloat(c.s.replace('−','-').replace(',','.'))});rows.push({esq:nm,dias,bg,sal})}}}
-  return{ty,tm,rows}}
+      const vals=Object.values(dias),nd=cx.length;if(vals.filter(v=>v.some(c=>/[A-Za-z]/.test(c))).length>=nd*.5&&!vals.every(v=>v.length===1&&/^[STQD]$/.test(v[0]))){const sal={};HL.forEach(L=>{const c=a.t.filter(i=>/^[-−+]?\d+([.,]\d+)?$/.test(i.s)&&Math.abs(i.x-L.x)<Math.max(12,L.w)).sort((p,q)=>Math.abs(p.x-L.x)-Math.abs(q.x-L.x))[0];if(c)sal[L.s]=parseFloat(c.s.replace('−','-').replace(',','.'))});const rw={esq:nm,dias,bg,sal};rows.push(rw);pg.push(rw)}}
+    prev=hdr.length<28?{rows:pg,last:hdr.length}:null}
+  return{ty,tm,rows:rows.filter(r=>Object.keys(r.dias).length>=28)}}
 const CODDEF={DS:['F','Descanso semanal'],DC:['F','Descanso complementar'],F:['F','Folga'],FOL:['F','Folga'],TP:['F','Tolerância de ponto'],DayOf:['F','Dia de anos'],Fe:['A','Férias'],TE:['O','Trabalhador-estudante'],Dpc:['O','Doença'],Gr:['O','Greve'],Fin:['O','Formação interna'],FEx:['O','Formação externa'],EL:['O','Elo de ligação'],Lic:['O','Licença'],Fj:['O','Falta justificada'],Fi:['O','Falta injustificada']};
 const pdefOf=c=>CODDEF[Object.keys(CODDEF).find(k=>k.toLowerCase()===String(c).toLowerCase())];
 /* verificação da leitura do PDF */
@@ -1320,7 +1328,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=169,NOVO='Disponibilidades só até confirmares';
+const APPV=170,NOVO='Leitura de PDFs melhorada (outros formatos de escala)';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
