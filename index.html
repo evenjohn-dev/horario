@@ -365,10 +365,11 @@ body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",
 .trbox.tb4{display:block}.tb4 .trg{display:block}.tb4 .trw{margin:6px 0}.tb4 .trnote{display:block;padding-left:0!important}
 .rdet.rx[open]>summary>b{visibility:hidden}.rtot{margin-top:12px;border-top:2px solid var(--ink)!important;padding-top:10px}.rtot b{font-size:20px}
 .mc .hps{top:26px!important;right:3px!important;left:3px!important;align-items:flex-end;max-width:calc(100% - 6px)}.mc .hp{max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.mc .hp{background:none!important;color:var(--hc)!important;opacity:.6;font-weight:700!important;padding:0 1px!important}.mc .hp.ho{opacity:.6}
+.mc .hp{background:none!important;color:color-mix(in srgb,var(--hc) 70%,var(--ink))!important;opacity:.85;font-weight:800!important;padding:0 1px!important;font-size:10px!important;line-height:1.15!important}.mc .hp.ho{opacity:.6}
 .mc .n,.mcb .n{position:absolute!important;top:6px!important;left:8px!important}.mc .hps{left:8px!important;right:auto!important;top:24px!important;align-items:flex-start!important;max-width:calc(100% - 12px)}.mc>.h{position:absolute;left:8px;right:6px;bottom:5px;text-align:left}
 .rtot2{margin-top:10px;border-top:2px solid var(--ink)!important;padding-top:8px}
 .br.bw{background:transparent!important;border:1.5px dashed var(--bc)!important;color:var(--bc)!important;opacity:.75;box-shadow:none!important}
+.mc .hps{flex-direction:row!important;flex-wrap:wrap!important;column-gap:3px!important;row-gap:0!important;justify-content:flex-start!important;align-content:flex-start!important}
 </style>
 </head>
 <body>
@@ -515,7 +516,8 @@ const xLab=(c,v)=>{if(v>=10000)return hShort(ent(c,v)[0]);if(isTu(c)){if(c.tu.le
 const xHrs=e=>hTxt([e[0],e[1]>24?e[1]-24:e[1]]);
 const xcGet=(id,y,m)=>{const k=mk(y,m);S.xc[id]=S.xc[id]||{};return S.xc[id][k]||(S.xc[id][k]={})};
 function xsFill(c,y,m){const k=mk(y,m);S.xs=S.xs||{};S.xs[c.id]=S.xs[c.id]||{};if(!S.xs[c.id][k]){S.xs[c.id][k]=isTu(c)?{}:{...proposals(c,y,m)};save()}return S.xs[c.id][k]}
-const xsH=(c,y,m,d,h)=>{const sl=slots(c,y,m,d);return sl.some(x=>Math.abs(x-h)<1e-6)?h:pickSlot(sl)};
+const freeAt=(c,y,m,d,h)=>{const B=busy(y,m,d,c.id),g=c.gap||0,L=calLen(c);return!B.some(([a,b])=>h-g<b&&h+L+g>a)};
+const xsH=(c,y,m,d,h)=>{const sl=slots(c,y,m,d);return sl.some(x=>Math.abs(x-h)<1e-6)||(c.dur&&!isTu(c)&&sl.length&&h<10000&&freeAt(c,y,m,d,h))?h:pickSlot(sl)};
 function xcAt(y,m,d){const t=new Date(y,m,d),k=mk(t.getFullYear(),t.getMonth()),dd=t.getDate();return S.cals.filter(c=>S.xc[c.id]&&S.xc[c.id][k]&&S.xc[c.id][k][dd]!=null).map(c=>({c,h:S.xc[c.id][k][dd]}))}
 function busy(y,m,d,except){const B=[];get(y,m,d).forEach(x=>{const h=info(x).h;if(h)B.push(h[1]<=h[0]?[h[0],24]:h)});get(y,m,d-1).forEach(x=>{const h=info(x).h;if(h&&h[1]<=h[0])B.push([0,h[1]])});
   xcAt(y,m,d).forEach(o=>{if(o.c.id!==except){const e=ent(o.c,o.h);if(e)B.push([e[0],Math.min(e[1],24)])}});xcAt(y,m,d-1).forEach(o=>{if(o.c.id!==except){const e=ent(o.c,o.h);if(e&&e[1]>24)B.push([0,e[1]-24])}});return B}
@@ -616,10 +618,10 @@ function xTap(id,d){const c=S.cals.find(x=>x.id===id),conf=xcGet(id,vy,vm),X=xsF
   const lab=v=>v>=10000?xHrs(ent(c,v)):isTu(c)?esc(c.tu[v-100].n)+' · '+xHrs(ent(c,v)):hShort(v);
   open(`<h2>${esc(c.nome)} · ${cap(dLong(vy,vm,d))}</h2>
   ${isTu(c)?(()=>{const e=(c.livre&&val<10000&&c.last)?[c.last[0],c.last[1]]:(ent(c,val)||[0,0]);return`${c.tu.length>1&&!c.livre?`<label>Turno</label><div class="chips">${c.tu.map((t,i)=>`<button type="button" class="chip" style="--cc:${c.cor};--ci:${ink(c.cor)}" onclick="$('#xa1').value='${toT(t.a)}';$('#xb1').value='${toT(t.b%24)}'">${esc(t.n)}</button>`).join('')}</div>`:''}<label>Horas deste dia</label><div class="hrs"><input type="time" id="xa1" value="${toT(e[0])}"><span>–</span><input type="time" id="xb1" value="${toT(e[1]%24)}"></div>`})():''}
-  ${pick?`<label for="xh">${isTu(c)?'Turno':'Hora'}</label><select id="xh">${sl.map(v=>`<option value="${v}"${Math.abs(v-val)<1e-6?' selected':''}>${lab(v)}</option>`).join('')}</select>`:''}
+  ${pick?`<label for="xh">Hora de início</label><div class="hrs"><input type="time" id="xh" step="300" value="${toT(val)}" oninput="const f=fromT(this.value);$('#xhe').textContent=f==null?'':'até '+toT(f+${c.dur})"><span class="mut sm" id="xhe">até ${toT(val+c.dur)}</span></div><p class="mut sm" style="margin:8px 0 4px">Sugestões livres</p><div class="chips">${(()=>{const a=sl.filter(v=>v<10000),f=a.filter(v=>Math.abs(v-Math.round(v))<1e-6||!a.some(w=>Math.abs(w-Math.round(v))<1e-6&&Math.abs(w-v)<.5));return f.length>15?f.filter(v=>Math.abs(v%1)<1e-6):f})().map(v=>`<button type="button" class="chip" style="--cc:${c.cor};--ci:${ink(c.cor)}" onclick="$('#xh').value='${toT(v)}';$('#xh').dispatchEvent(new Event('input'))">${hShort(v)}</button>`).join('')}</div>`:''}
   <div class="st3"><button class="s3 ${cur===''?'on':''}" data-a="xset" data-id="${id}" data-d="${d}" data-s="">Nada</button><button class="s3 pr ${cur==='pr'?'on':''}" data-a="xset" data-id="${id}" data-d="${d}" data-s="pr" style="--cx:${c.cor}">Disponível</button><button class="s3 ok ${cur==='ok'?'on':''}" data-a="xset" data-id="${id}" data-d="${d}" data-s="ok" style="--cx:${c.cor};--cxi:${ink(c.cor)}">Confirmado</button></div>`)}
 function xSet(id,d,st){const c=S.cals.find(x=>x.id===id),conf=xcGet(id,vy,vm),X=xsFill(c,vy,vm),sel=$('#xh');const sl=slots(c,vy,vm,d);
-  let v=sel?+sel.value:(conf[d]!=null?conf[d]:X[d]!=null?xsH(c,vy,vm,d,X[d]):pickSlot(sl));
+  let v=sel?(sel.type==='time'?(fromT(sel.value)!=null?Math.round(fromT(sel.value)*12)/12:pickSlot(sl)):+sel.value):(conf[d]!=null?conf[d]:X[d]!=null?xsH(c,vy,vm,d,X[d]):pickSlot(sl));if(sel&&sel.type==='time'&&st&&!freeAt(c,vy,vm,d,v))setTimeout(()=>toast('Atenção: essa hora choca com um turno'),50);
   if(isTu(c)&&$('#xa1')){const a=fromT($('#xa1').value),b=fromT($('#xb1').value);{const ti=c.tu.findIndex(t=>Math.abs(t.a-a)<.01&&Math.abs((t.b%24||24)-(b||24))<.01);if(ti>=0&&!c.livre)v=100+ti}const e=ent(c,v)||[];if(c.livre&&a!=null&&b!=null)c.last=[a,b||24];if(a!=null&&b!=null&&(c.livre||Math.abs(a-e[0])>.01||Math.abs((b||24)-(e[1]>24?e[1]-24:e[1]))>.01))v=10000+Math.round(a*4)*100+Math.round((b||24)*4)}delete conf[d];delete X[d];if(st==='ok'){conf[d]=v;if(isTu(c))X[d]=v}else if(st==='pr')X[d]=v;save();close();render()}
 
 /* folga de troca: DS ou DC conforme a semana */
@@ -1331,7 +1333,7 @@ let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst
 addEventListener('appinstalled',()=>{$('#inst').hidden=true});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-const APPV=171,NOVO='Corrigida a leitura de dias com dois turnos (ex.: M5 T9c). Volta a importar o PDF de janeiro.';
+const APPV=172,NOVO='Ginásio: escolhe a hora exata. Turnos da agenda mais legíveis.';
 function showUpd(h){const u=$('#upd');u.innerHTML=h;u.hidden=false}
 $('#upd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.u==='reload')location.reload();else $('#upd').hidden=true});
 try{const pv=+localStorage.getItem('horario.ver')||0;if(pv&&pv<APPV)showUpd(`<div class="t"><b>App atualizada</b>${NOVO}</div><button data-u="ok">OK</button>`);localStorage.setItem('horario.ver',APPV)}catch(e){}
